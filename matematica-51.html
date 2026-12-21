@@ -947,6 +947,354 @@
           "Con $f(3)=30$: $a(6)(2)(1)=30 \\Rightarrow 12a=30 \\Rightarrow a=\\frac{5}{2}$."
         ], resultado: "f(x) = (5/2)(x + 3)(x - 1)(x - 2)"
       }
+      ,
+      // ================= PRÁCTICA 3 =================
+      {
+        id: "P3-Ej1a", practica: "Práctica 3", enunciado: "Hallar el dominio y la ecuación de la asíntota vertical de $f(x)=\\frac{3}{x-2}$.",
+        opciones: [
+          { key: "A", texto: "$\\operatorname{Dom}(f)=\\mathbb{R}-\\{2\\}$, AV: $x=2$" },
+          { key: "B", texto: "$\\operatorname{Dom}(f)=\\mathbb{R}-\\{-2\\}$, AV: $x=-2$" },
+          { key: "C", texto: "$\\operatorname{Dom}(f)=\\mathbb{R}-\\{3\\}$, AV: $x=3$" }
+        ], correcta: "A",
+        pasos: [
+          "El denominador se anula en $x - 2 = 0 \\Rightarrow x = 2$.",
+          "Como el numerador no se anula en $x=2$, hay asíntota vertical en $x=2$."
+        ], resultado: "Dom = ℝ - {2}, AV: x = 2"
+      },
+      {
+        id: "P3-Ej1b", practica: "Práctica 3", enunciado: "Hallar las asíntotas vertical y horizontal de $f(x)=\\frac{2x+5}{x-3}$.",
+        opciones: [
+          { key: "A", texto: "AV: $x=3$, AH: $y=2$" },
+          { key: "B", texto: "AV: $x=-3$, AH: $y=2$" },
+          { key: "C", texto: "AV: $x=3$, AH: $y=5$" }
+        ], correcta: "A",
+        pasos: [
+          "Denominador: $x - 3 = 0 \\Rightarrow x = 3$ (AV).",
+          "Cociente de coeficientes principales: $\\lim_{x\\to\\infty} \\frac{2x+5}{x-3} = 2$ (AH: $y=2$)."
+        ], resultado: "AV: x = 3, AH: y = 2"
+      },
+      {
+        id: "P3-Ej2a", practica: "Práctica 3", enunciado: "Hallar el conjunto de ceros de $f(x)=\\frac{4x-8}{x+1}$.",
+        opciones: [
+          { key: "A", texto: "$C_0=\\{2\\}$" },
+          { key: "B", texto: "$C_0=\\{-1\\}$" },
+          { key: "C", texto: "$C_0=\\{-2\\}$" }
+        ], correcta: "A",
+        pasos: [
+          "Dominio: $x \\neq -1$.",
+          "Una fracción vale $0$ cuando el numerador es $0$: $4x - 8 = 0 \\Rightarrow x = 2$."
+        ], resultado: "C0 = {2}"
+      },
+      {
+        id: "P3-Ej3a", practica: "Práctica 3", enunciado: "Para $f(x)=\\frac{x-1}{x+2}$, hallar su imagen $\\operatorname{Im}(f)$.",
+        opciones: [
+          { key: "A", texto: "$\\operatorname{Im}(f)=\\mathbb{R}-\\{1\\}$" },
+          { key: "B", texto: "$\\operatorname{Im}(f)=\\mathbb{R}-\\{-2\\}$" },
+          { key: "C", texto: "$\\operatorname{Im}(f)=\\mathbb{R}-\\{0\\}$" }
+        ], correcta: "A",
+        pasos: [
+          "En una homográfica, la imagen excluye al valor de la asíntota horizontal.",
+          "AH: $\\lim_{x\\to\\infty} \\frac{x-1}{x+2} = 1 \\Rightarrow \\operatorname{Im}(f) = \\mathbb{R} - \\{1\\}$."
+        ], resultado: "Im(f) = ℝ - {1}"
+      },
+      {
+        id: "P3-Ej4a", practica: "Práctica 3", enunciado: "Hallar la función inversa de $f(x)=\\frac{x+3}{x-2}$.",
+        opciones: [
+          { key: "A", texto: "$f^{-1}(x)=\\frac{2x+3}{x-1}$" },
+          { key: "B", texto: "$f^{-1}(x)=\\frac{2x-3}{x+1}$" },
+          { key: "C", texto: "$f^{-1}(x)=\\frac{x-2}{x+3}$" }
+        ], correcta: "A",
+        pasos: [
+          "Planteamos $y = \\frac{x+3}{x-2} \\Rightarrow y(x-2) = x+3 \\Rightarrow xy - x = 2y + 3$.",
+          "Sacamos factor común: $x(y-1) = 2y+3 \\Rightarrow x = \\frac{2y+3}{y-1}$.",
+          "Intercambiamos variables: $f^{-1}(x) = \\frac{2x+3}{x-1}$."
+        ], resultado: "f⁻¹(x) = (2x + 3) / (x - 1)"
+      },
+      {
+        id: "P3-Ej5a", practica: "Práctica 3", enunciado: "Calcular $\\lim_{x\\to +\\infty} \\frac{6x^{2}+3x-1}{2x^{2}-5}$.",
+        opciones: [
+          { key: "A", texto: "$3$" },
+          { key: "B", texto: "$0$" },
+          { key: "C", texto: "$+\\infty$" }
+        ], correcta: "A",
+        pasos: [
+          "Igual grado en numerador y denominador ($x^2$).",
+          "Dividimos por $x^2$: el límite es el cociente de coeficientes principales $\\frac{6}{2} = 3$."
+        ], resultado: "3"
+      },
+      {
+        id: "P3-Ej5b", practica: "Práctica 3", enunciado: "Calcular $\\lim_{x\\to +\\infty} \\frac{3x+1}{x^{2}+4}$.",
+        opciones: [
+          { key: "A", texto: "$0$" },
+          { key: "B", texto: "$3$" },
+          { key: "C", texto: "$+\\infty$" }
+        ], correcta: "A",
+        pasos: [
+          "El grado del denominador ($2$) es mayor que el del numerador ($1$).",
+          "Por lo tanto, el cociente tiende a $0$."
+        ], resultado: "0"
+      },
+      {
+        id: "P3-Ej5c", practica: "Práctica 3", enunciado: "Calcular $\\lim_{x\\to +\\infty} \\frac{x^{3}-2x}{4x^{2}+1}$.",
+        opciones: [
+          { key: "A", texto: "$+\\infty$" },
+          { key: "B", texto: "$\\frac{1}{4}$" },
+          { key: "C", texto: "$0$" }
+        ], correcta: "A",
+        pasos: [
+          "El grado del numerador ($3$) es mayor que el del denominador ($2$).",
+          "Como los coeficientes principales son ambos positivos, tiende a $+\\infty$."
+        ], resultado: "+∞"
+      },
+      {
+        id: "P3-Ej6a", practica: "Práctica 3", enunciado: "Calcular $\\lim_{x\\to 2} \\frac{x^{2}-4}{x-2}$.",
+        opciones: [
+          { key: "A", texto: "$4$" },
+          { key: "B", texto: "$0$" },
+          { key: "C", texto: "$2$" }
+        ], correcta: "A",
+        pasos: [
+          "Indeterminación $\\frac{0}{0}$. Factorizamos: $\\frac{(x-2)(x+2)}{x-2}$.",
+          "Simplificamos $(x-2)$ y evaluamos en $x=2$: $2+2 = 4$."
+        ], resultado: "4"
+      },
+      {
+        id: "P3-Ej6b", practica: "Práctica 3", enunciado: "Calcular $\\lim_{x\\to 3} \\frac{x^{2}-x-6}{x-3}$.",
+        opciones: [
+          { key: "A", texto: "$5$" },
+          { key: "B", texto: "$3$" },
+          { key: "C", texto: "$-2$" }
+        ], correcta: "A",
+        pasos: [
+          "Indeterminación $\\frac{0}{0}$. Factorizamos el numerador: $(x-3)(x+2)$.",
+          "Simplificamos $(x-3)$ y evaluamos en $x=3$: $3+2 = 5$."
+        ], resultado: "5"
+      },
+      {
+        id: "P3-Ej7-TP", practica: "Práctica 3", enunciado: "[Tipo parcial] Hallar $a\\in\\mathbb{R}$ para que $f(x)=\\frac{ax+1}{2x-6}$ tenga asíntota horizontal $y=4$.",
+        opciones: [
+          { key: "A", texto: "$a=8$" },
+          { key: "B", texto: "$a=4$" },
+          { key: "C", texto: "$a=2$" }
+        ], correcta: "A",
+        pasos: [
+          "La asíntota horizontal es $\\lim_{x\\to\\infty} \\frac{ax+1}{2x-6} = \\frac{a}{2}$.",
+          "Igualamos: $\\frac{a}{2} = 4 \\Rightarrow a = 8$."
+        ], resultado: "a = 8"
+      },
+      {
+        id: "P3-Ej8-TP", practica: "Práctica 3", enunciado: "[Tipo parcial] Hallar $b\\in\\mathbb{R}$ para que $f(x)=\\frac{3x-2}{x+b}$ tenga asíntota vertical $x=-5$.",
+        opciones: [
+          { key: "A", texto: "$b=5$" },
+          { key: "B", texto: "$b=-5$" },
+          { key: "C", texto: "$b=3$" }
+        ], correcta: "A",
+        pasos: [
+          "El denominador debe anularse en $x=-5$: $-5 + b = 0 \\Rightarrow b = 5$."
+        ], resultado: "b = 5"
+      }
+      ,
+      // ================= PRÁCTICA 4 =================
+      {
+        id: "P4-Ej1a", practica: "Práctica 4", enunciado: "Resolver la ecuación exponencial $2^{x-1} = 16$.",
+        opciones: [
+          { key: "A", texto: "$x = 5$" },
+          { key: "B", texto: "$x = 4$" },
+          { key: "C", texto: "$x = 3$" }
+        ], correcta: "A",
+        pasos: [
+          "Escribimos $16$ como potencia de $2$: $2^{x-1} = 2^4$.",
+          "Igualamos los exponentes: $x - 1 = 4 \\Rightarrow x = 5$."
+        ], resultado: "x = 5"
+      },
+      {
+        id: "P4-Ej1b", practica: "Práctica 4", enunciado: "Resolver la ecuación exponencial $3^{2x} = 81$.",
+        opciones: [
+          { key: "A", texto: "$x = 2$" },
+          { key: "B", texto: "$x = 4$" },
+          { key: "C", texto: "$x = 3$" }
+        ], correcta: "A",
+        pasos: [
+          "$81 = 3^4$, por lo que $3^{2x} = 3^4$.",
+          "Igualamos exponentes: $2x = 4 \\Rightarrow x = 2$."
+        ], resultado: "x = 2"
+      },
+      {
+        id: "P4-Ej2a", practica: "Práctica 4", enunciado: "Hallar el dominio y la asíntota vertical de $f(x) = \\ln(x - 3)$.",
+        opciones: [
+          { key: "A", texto: "$\\operatorname{Dom}(f) = (3, +\\infty)$, AV: $x = 3$" },
+          { key: "B", texto: "$\\operatorname{Dom}(f) = [3, +\\infty)$, AV: $x = 3$" },
+          { key: "C", texto: "$\\operatorname{Dom}(f) = (-3, +\\infty)$, AV: $x = -3$" }
+        ], correcta: "A",
+        pasos: [
+          "El argumento del logaritmo debe ser estrictamente positivo: $x - 3 > 0 \\Rightarrow x > 3$.",
+          "La asíntota vertical está donde se anula el argumento: $x = 3$."
+        ], resultado: "Dom = (3, +∞), AV: x = 3"
+      },
+      {
+        id: "P4-Ej2b", practica: "Práctica 4", enunciado: "Resolver la ecuación logarítmica $\\ln(2x - 1) = 0$.",
+        opciones: [
+          { key: "A", texto: "$x = 1$" },
+          { key: "B", texto: "$x = \\frac{1}{2}$" },
+          { key: "C", texto: "$x = 0$" }
+        ], correcta: "A",
+        pasos: [
+          "Aplicamos exponencial en ambos miembros: $2x - 1 = e^0 = 1$.",
+          "Despejamos: $2x = 2 \\Rightarrow x = 1$ (verifica el dominio $2(1)-1 = 1 > 0$)."
+        ], resultado: "x = 1"
+      },
+      {
+        id: "P4-Ej3a", practica: "Práctica 4", enunciado: "Hallar la función inversa de $f(x) = e^{x-2} + 1$.",
+      ,
+      // ================= PRÁCTICA 5 =================
+      {
+        id: "P5-Ej1a", practica: "Práctica 5", enunciado: "Calcular la derivada de $f(x) = 3x^{4} - 5x^{2} + 7x - 2$.",
+        opciones: [
+          { key: "A", texto: "$f'(x) = 12x^{3} - 10x + 7$" },
+          { key: "B", texto: "$f'(x) = 12x^{3} - 5x + 7$" },
+          { key: "C", texto: "$f'(x) = 3x^{3} - 10x + 7$" }
+        ], correcta: "A",
+        pasos: [
+          "Derivamos término a término usando la regla de la potencia $(x^n)' = n x^{n-1}$.",
+          "$f'(x) = 3(4x^3) - 5(2x) + 7(1) - 0 = 12x^3 - 10x + 7$."
+        ], resultado: "f'(x) = 12x³ - 10x + 7"
+      },
+      {
+        id: "P5-Ej1b", practica: "Práctica 5", enunciado: "Calcular la derivada de $f(x) = e^{x} \\cdot (x^{2} + 1)$.",
+        opciones: [
+          { key: "A", texto: "$f'(x) = e^{x}(x^{2} + 2x + 1)$" },
+          { key: "B", texto: "$f'(x) = e^{x}(2x)$" },
+          { key: "C", texto: "$f'(x) = e^{x}(x^{2} + x + 1)$" }
+        ], correcta: "A",
+        pasos: [
+          "Aplicamos la regla del producto: $(u\\cdot v)' = u'v + uv'$.",
+          "$f'(x) = e^x(x^2+1) + e^x(2x) = e^x(x^2 + 2x + 1)$."
+        ], resultado: "f'(x) = e^x(x² + 2x + 1)"
+      },
+      {
+        id: "P5-Ej1c", practica:
+      ,
+      // ================= PRÁCTICA 6 =================
+      {
+        id: "P6-Ej1a", practica: "Práctica 6", enunciado: "Calcular la integral indefinida $\\int (3x^{2} - 4x + 5)\\,dx$.",
+        opciones: [
+          { key: "A", texto: "$x^{3} - 2x^{2} + 5x + C$" },
+          { key: "B", texto: "$3x^{3} - 4x^{2} + 5x + C$" },
+          { key: "C", texto: "$6x - 4 + C$" }
+        ], correcta: "A",
+        pasos: [
+          "Integramos término a término con $\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C$.",
+          "$\\frac{3x^3}{3} - \\frac{4x^2}{2} + 5x + C = x^3 - 2x^2 + 5x + C$."
+        ], resultado: "x³ - 2x² + 5x + C"
+      },
+      {
+        id: "P6-Ej1b", practica: "Práctica 6", enunciado: "Calcular la integral indefinida $\\int \\left(\\frac{1}{x} + e^{x}\\right)\\,dx$.",
+        opciones: [
+          { key: "A", texto: "$\\ln|x| + e^{x} + C$" },
+          { key: "B", texto: "$-\\frac{1}{x^{2}} + e^{x} + C$" },
+          { key: "C", texto: "$\\ln(x^{2}) + e^{x} + C$" }
+        ], correcta: "A",
+        pasos: [
+          "Primitiva de $\\frac{1}{x}$ es $\\ln|x|$.",
+          "Primitiva de $e^x$ es $e^x$. Sumamos la constante $C$."
+        ], resultado: "ln|x| + e^x + C"
+      },
+      {
+        id: "P6-Ej2a", practica: "Práctica 6", enunciado: "Calcular por sustitución $\\int 2x\\,e^{x^{2}}\\,dx$.",
+        opciones: [
+          { key: "A", texto: "$e^{x^{2}} + C$" },
+          { key: "B", texto: "$x^{2}e^{x^{2}} + C$" },
+          { key: "C", texto: "$2e^{x^{2}} + C$" }
+        ], correcta: "A",
+        pasos: [
+          "Sustituimos $u = x^2 \\Rightarrow du = 2x\\,dx$.",
+          "La integral queda $\\int e^u\\,du = e^u + C = e^{x^2} + C$."
+        ], resultado: "e^(x²) + C"
+      },
+      {
+        id: "P6-Ej2b", practica: "Práctica 6", enunciado: "Calcular por sustitución $\\int \\frac{3x^{2}}{x^{3}+1}\\,dx$.",
+        opciones: [
+          { key: "A", texto: "$\\ln|x^{3}+1| + C$" },
+          { key: "B", texto: "$\\frac{1}{3}\\ln|x^{3}+1| + C$" },
+          { key: "C", texto: "$3\\ln|x^{3}+1| + C$" }
+        ], correcta: "A",
+        pasos: [
+          "Sustituimos $u = x^3 + 1 \\Rightarrow du = 3x^2\\,dx$.",
+          "Queda $\\int \\frac{du}{u} = \\ln|u| + C = \\ln|x^3 + 1| + C$."
+        ], resultado: "ln|x³ + 1| + C"
+      },
+      {
+        id: "P6-Ej2c", practica: "Práctica 6", enunciado: "Calcular por sustitución $\\int \\cos(4x)\\,dx$.",
+        opciones: [
+          { key: "A", texto: "$\\frac{1}{4}\\sin(4x) + C$" },
+          { key: "B", texto: "$-\\frac{1}{4}\\sin(4x) + C$" },
+          { key: "C", texto: "$4\\sin(4x) + C$" }
+        ], correcta: "A",
+        pasos: [
+          "Sustituimos $u = 4x \\Rightarrow du = 4\\,dx \\Rightarrow \\frac{du}{4} = dx$.",
+          "$\\frac{1}{4}\\int \\cos(u)\\,du = \\frac{1}{4}\\sin(u) + C = \\frac{1}{4}\\sin(4x) + C$."
+        ], resultado: "(1/4) sin(4x) + C"
+      },
+      {
+        id: "P6-Ej3a", practica: "Práctica 6", enunciado: "Calcular por partes $\\int x\\,e^{x}\\,dx$.",
+        opciones: [
+          { key: "A", texto: "$e^{x}(x - 1) + C$" },
+          { key: "B", texto: "$e^{x}(x + 1) + C$" },
+          { key: "C", texto: "$\\frac{x^{2}}{2}e^{x} + C$" }
+        ], correcta: "A",
+        pasos: [
+          "Elegimos $u = x \\Rightarrow du = dx$, y $dv = e^x\\,dx \\Rightarrow v = e^x$.",
+          "Aplicamos $u\\cdot v - \\int v\\,du = x e^x - \\int e^x\\,dx = x e^x - e^x + C = e^x(x - 1) + C$."
+        ], resultado: "e^x (x - 1) + C"
+      },
+      {
+        id: "P6-Ej3b", practica: "Práctica 6", enunciado: "Calcular por partes $\\int \\ln(x)\\,dx$.",
+        opciones: [
+          { key: "A", texto: "$x\\ln(x) - x + C$" },
+          { key: "B", texto: "$\\frac{1}{x} + C$" },
+          { key: "C", texto: "$x\\ln(x) + x + C$" }
+        ], correcta: "A",
+        pasos: [
+          "Elegimos $u = \\ln(x) \\Rightarrow du = \\frac{1}{x}\\,dx$, y $dv = dx \\Rightarrow v = x$.",
+          "$u\\cdot v - \\int v\\,du = x\\ln(x) - \\int 1\\,dx = x\\ln(x) - x + C$."
+        ], resultado: "x ln(x) - x + C"
+      },
+      {
+        id: "P6-Ej4a", practica: "Práctica 6", enunciado: "Calcular la integral definida $\\int_{0}^{2} (3x^{2} + 2x)\\,dx$ usando la regla de Barrow.",
+        opciones: [
+          { key: "A", texto: "$12$" },
+          { key: "B", texto: "$8$" },
+          { key: "C", texto: "$16$" }
+        ], correcta: "A",
+        pasos: [
+          "Primitiva: $F(x) = x^3 + x^2$.",
+          "Regla de Barrow: $F(2) - F(0) = (2^3 + 2^2) - (0) = 8 + 4 = 12$."
+        ], resultado: "12"
+      },
+      {
+        id: "P6-Ej4b", practica: "Práctica 6", enunciado: "Calcular $\\int_{1}^{e} \\frac{1}{x}\\,dx$.",
+        opciones: [
+          { key: "A", texto: "$1$" },
+          { key: "B", texto: "$e - 1$" },
+          { key: "C", texto: "$0$" }
+        ], correcta: "A",
+        pasos: [
+          "Primitiva: $F(x) = \\ln|x|$.",
+          "Barrow: $\\ln(e) - \\ln(1) = 1 - 0 = 1$."
+        ], resultado: "1"
+      },
+      {
+        id: "P6-Ej5-TP", practica: "Práctica 6", enunciado: "[Tipo parcial] Calcular el área de la región encerrada entre $f(x) = x^{2}$ y $g(x) = 4$.",
+        opciones: [
+          { key: "A", texto: "$\\frac{32}{3}$" },
+          { key: "B", texto: "$\\frac{16}{3}$" },
+          { key: "C", texto: "$8$" }
+        ], correcta: "A",
+        pasos: [
+          "Intersecciones: $x^2 = 4 \\Rightarrow x = -2$ y $x = 2$. En $(-2, 2)$ vale $g(x) \\ge f(x)$.",
+          "Área $= \\int_{-2}^{2} (4 - x^2)\\,dx = \\left[4x - \\frac{x^3}{3}\\right]_{-2}^{2} = \\left(8 - \\frac{8}{3}\\right) - \\left(-8 + \\frac{8}{3}\\right) = \\frac{16}{3} + \\frac{16}{3} = \\frac{32}{3}$."
+        ], resultado: "32/3"
+      }
 
     ];
 
