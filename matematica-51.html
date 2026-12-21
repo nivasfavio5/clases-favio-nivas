@@ -918,9 +918,41 @@
           "Usamos $f(4)=13$: $a(4-2)^2+5 = 13 \\Rightarrow 4a = 8 \\Rightarrow a = 2$."
         ], resultado: "f(x) = 2(x - 2)² + 5"
       },
+           {
+        id: "P2-Ej28-TP", practica: "Práctica 2", enunciado: "[Tipo parcial] Sea $f(x)=3x^{2}-3x-18$. Hallar la cuadrática $g$ con los mismos ceros que $f$ y $g(1)=24$.",
+        opciones: [
+          { key: "A", texto: "$g(x)=-4(x+2)(x-3)$" },
+          { key: "B", texto: "$g(x)=4(x+2)(x-3)$" },
+          { key: "C", texto: "$g(x)=-3(x+2)(x-3)$" }
+        ], correcta: "A",
+        pasos: [
+          "Ceros de $f$: $3(x^2-x-6)=3(x+2)(x-3)$, raíces $-2$ y $3$.",
+          "Con $g(x)=a(x+2)(x-3)$ y $g(1)=24$: $a(3)(-2)=24 \\Rightarrow -6a=24 \\Rightarrow a=-4$."
+        ], resultado: "g(x) = -4(x + 2)(x - 3)"
+      },
       {
-        id: "P2-Ej28-TP", practica: "Práctica 2", enunciado: "[Tipo parcial]
-
+        id: "P2-Ej30-TP", practica: "Práctica 2", enunciado: "[Tipo parcial] Dada $f(x)=ax^{2}+8x+2$, hallar $a$ para que el vértice tenga abscisa $x_v=2$.",
+        opciones: [
+          { key: "A", texto: "$a=-2$" },
+          { key: "B", texto: "$a=2$" },
+          { key: "C", texto: "$a=-4$" }
+        ], correcta: "A",
+        pasos: [
+          "$x_v = \\frac{-8}{2a} = 2 \\Rightarrow -8 = 4a \\Rightarrow a = -2$."
+        ], resultado: "a = -2"
+      },
+      {
+        id: "P2-Ej34-TP", practica: "Práctica 2", enunciado: "[Tipo parcial] Hallar la polinómica de grado 3 que pasa por $(-3,0)$, $(1,0)$, $(2,0)$ y $(3,30)$.",
+        opciones: [
+          { key: "A", texto: "$f(x)=\\frac{5}{2}(x+3)(x-1)(x-2)$" },
+          { key: "B", texto: "$f(x)=5(x+3)(x-1)(x-2)$" },
+          { key: "C", texto: "$f(x)=2(x+3)(x-1)(x-2)$" }
+        ], correcta: "A",
+        pasos: [
+          "$f(x) = a(x+3)(x-1)(x-2)$.",
+          "Con $f(3)=30$: $a(6)(2)(1)=30 \\Rightarrow 12a=30 \\Rightarrow a=\\frac{5}{2}$."
+        ], resultado: "f(x) = (5/2)(x + 3)(x - 1)(x - 2)"
+      }
     ];
 
     const state = (() => {
