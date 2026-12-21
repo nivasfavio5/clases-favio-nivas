@@ -164,6 +164,59 @@
       padding: 1.5rem 0 0.75rem;
       user-select: none;
     }
+        /* --- SOLAPA 4: PIZARRÓN / CUADERNO --- */
+    .pad-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.75rem;
+    }
+    .sym-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0.4rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sym-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .notebook {
+      width: 100%;
+      min-height: 290px;
+      padding: 0.25rem 1rem 1rem 2.2rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1rem;
+      line-height: 2rem;
+      color: var(--text);
+      resize: vertical;
+      background-color: #fffdf7;
+      background-image:
+        linear-gradient(90deg, transparent 1.65rem, #fca5a5 1.65rem, #fca5a5 1.75rem, transparent 1.75rem),
+        repeating-linear-gradient(to bottom, transparent 0, transparent 1.93rem, #cbd5e1 1.93rem, #cbd5e1 2rem);
+      background-attachment: local;
+    }
+    .notebook:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+    .pad-preview {
+      margin-top: 0.9rem;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      border: 1px dashed var(--accent);
+      background: var(--surface);
+      min-height: 80px;
+      line-height: 2;
+      white-space: pre-wrap;
+    }
+    .pad-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
   </style>
 </head>
 <body>
@@ -178,6 +231,8 @@
         <button class="tab-btn active" data-tab="guia">1. Guía completa</button>
         <button class="tab-btn" data-tab="ejercicios">2. Ejercicios</button>
         <button class="tab-btn" data-tab="resolucion">3. Resolución</button>
+                <button class="tab-btn" data-tab="pizarron">4. Pizarrón</button>
+
       </div>
       <div class="score-box" id="scoreBox">Correctos: 0 / 0</div>
     </div>
@@ -187,7 +242,51 @@
     <section class="panel active" id="panel-guia"></section>
     <section class="panel" id="panel-ejercicios"></section>
     <section class="panel" id="panel-resolucion"></section>
+    <section class="panel" id="panel-pizarron">
+      <div class="card">
+        <div class="card-head">
+          <span class="badge">Hoja de resolución</span>
+          <span style="font-size:0.82rem;color:var(--muted);">Se guarda automáticamente en tu navegador</span>
+        </div>
 
+        <div class="pad-toolbar" id="padToolbar">
+          <button class="sym-btn" data-ins="\\frac{}{}" title="Fracción">a/b</button>
+          <button class="sym-btn" data-ins="^{}" title="Potencia">xⁿ</button>
+          <button class="sym-btn" data-ins="\\sqrt{}" title="Raíz cuadrada">√x</button>
+          <button class="sym-btn" data-ins="\\sqrt[3]{}" title="Raíz cúbica">∛x</button>
+          <button class="sym-btn" data-ins="\\lim_{x \\to \\infty} " title="Límite">lim</button>
+          <button class="sym-btn" data-ins="\\int_{}^{} \\,dx" title="Integral definida">∫ᵃᵇ</button>
+          <button class="sym-btn" data-ins="\\int \\,dx" title="Integral indefinida">∫</button>
+          <button class="sym-btn" data-ins="f'(x) = " title="Derivada">f'(x)</button>
+          <button class="sym-btn" data-ins="\\ln()" title="Logaritmo natural">ln</button>
+          <button class="sym-btn" data-ins="e^{}" title="Exponencial">eˣ</button>
+          <button class="sym-btn" data-ins="\\sin()" title="Seno">sen</button>
+          <button class="sym-btn" data-ins="\\cos()" title="Coseno">cos</button>
+          <button class="sym-btn" data-ins="\\pi" title="Pi">π</button>
+          <button class="sym-btn" data-ins="\\infty" title="Infinito">∞</button>
+          <button class="sym-btn" data-ins="\\le " title="Menor o igual">≤</button>
+          <button class="sym-btn" data-ins="\\ge " title="Mayor o igual">≥</button>
+          <button class="sym-btn" data-ins="\\neq " title="Distinto">≠</button>
+          <button class="sym-btn" data-ins="\\in " title="Pertenece">∈</button>
+          <button class="sym-btn" data-ins="\\cup " title="Unión">∪</button>
+          <button class="sym-btn" data-ins="\\emptyset" title="Vacío">∅</button>
+          <button class="sym-btn" data-ins="\\mathbb{R}" title="Reales">ℝ</button>
+          <button class="sym-btn" data-ins="\\Rightarrow " title="Implica">⇒</button>
+          <button class="sym-btn" data-ins="\\pm " title="Más menos">±</button>
+        </div>
+
+        <textarea id="mathPad" class="notebook" placeholder="Escribí acá tu desarrollo paso a paso. Podés usar los botones de arriba o escribir directo en $...$"></textarea>
+
+        <div class="pad-actions">
+          <button class="tab-btn" id="btnNewLine">Nuevo renglón con $</button>
+          <button class="tab-btn" id="btnCopyPad">Copiar desarrollo</button>
+          <button class="tab-btn" id="btnClearPad">Limpiar hoja</button>
+        </div>
+
+        <div style="margin-top:0.9rem;font-size:0.85rem;font-weight:700;color:var(--muted);">Vista previa matemática:</div>
+        <div class="pad-preview" id="padPreview"></div>
+      </div>
+    </section>
     <footer id="docenteFooter">Clases Favio Nivas · Matemática 51</footer>
   </div>
 
@@ -1521,6 +1620,74 @@
         alert("Modo docente: sumá los bloques de ejercicios debajo de // PEGAR PRÁCTICAS 1 A 6 ACÁ.");
       }
     });
+    // --- LÓGICA DEL PIZARRÓN ---
+    const PAD_KEY = "cfn_m51_pad_v1";
+    const mathPad = document.getElementById("mathPad");
+    const padPreview = document.getElementById("padPreview");
+
+    function updatePadPreview() {
+      const text = mathPad.value || "";
+      padPreview.textContent = text;
+      renderMathSafe();
+    }
+
+    mathPad.value = localStorage.getItem(PAD_KEY) || "Ejemplo:\n$f(x) = \\frac{x^{2}-4}{x-2}$\n$x \\neq 2$";
+    mathPad.addEventListener("input", () => {
+      localStorage.setItem(PAD_KEY, mathPad.value);
+      updatePadPreview();
+    });
+
+    document.getElementById("padToolbar").querySelectorAll(".sym-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const snippet = btn.dataset.ins;
+        const start = mathPad.selectionStart;
+        const end = mathPad.selectionEnd;
+        const val = mathPad.value;
+
+        // Si el cursor no está dentro de $...$, lo envuelve solo para que se renderice
+        const before = val.slice(0, start);
+        const insideMath = (before.match(/\$/g) || []).length % 2 === 1;
+        const toInsert = insideMath ? snippet : `$${snippet}$`;
+
+        mathPad.value = val.slice(0, start) + toInsert + val.slice(end);
+        const cursorPos = start + toInsert.indexOf("{}") + 1;
+        mathPad.focus();
+        if (toInsert.includes("{}")) {
+          mathPad.setSelectionRange(cursorPos, cursorPos);
+        } else {
+          mathPad.setSelectionRange(start + toInsert.length, start + toInsert.length);
+        }
+        localStorage.setItem(PAD_KEY, mathPad.value);
+        updatePadPreview();
+      });
+    });
+
+    document.getElementById("btnNewLine").addEventListener("click", () => {
+      const pos = mathPad.selectionStart;
+      const val = mathPad.value;
+      const ins = "\n$$";
+      mathPad.value = val.slice(0, pos) + ins + val.slice(pos);
+      mathPad.focus();
+      mathPad.setSelectionRange(pos + 2, pos + 2);
+      localStorage.setItem(PAD_KEY, mathPad.value);
+      updatePadPreview();
+    });
+
+    document.getElementById("btnCopyPad").addEventListener("click", () => {
+      navigator.clipboard.writeText(mathPad.value).then(() => {
+        alert("Desarrollo copiado al portapapeles.");
+      });
+    });
+
+    document.getElementById("btnClearPad").addEventListener("click", () => {
+      if (confirm("¿Querés borrar toda la hoja?")) {
+        mathPad.value = "";
+        localStorage.removeItem(PAD_KEY);
+        updatePadPreview();
+      }
+    });
+
+    updatePadPreview();
 
     window.addEventListener("load", renderAll);
   </script>
