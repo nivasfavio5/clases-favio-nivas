@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clases Favio Nivas — Guías Interactivas</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2ff;
+      --text: #182032;
+      --muted: #5a667e;
+      --border: #d9e0ee;
+      --accent: #4338ca;
+      --accent-hover: #3730a3;
+      --accent-soft: #e0e7ff;
+      --success: #0f766e;
+      --success-soft: #ccfbf1;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(24, 32, 50, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d1220;
+      --surface: #161d31;
+      --surface-2: #1f2842;
+      --text: #eef2ff;
+      --muted: #9aa7c2;
+      --border: #2a3656;
+      --accent: #818cf8;
+      --accent-hover: #a5b4fc;
+      --accent-soft: rgba(129, 140, 248, 0.16);
+      --success: #2dd4bf;
+      --success-soft: rgba(45, 212, 191, 0.14);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4338ca, #6366f1);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button, .btn {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.5rem 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+
+    button:hover { border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-soft {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+    .btn-success {
+      background: var(--success-soft);
+      border-color: transparent;
+      color: var(--success);
+    }
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: transparent;
+      color: var(--danger);
+    }
+    .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.8rem; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #3730a3, #4f46e5);
+      color: #fff;
+      border-radius: 20px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero h2 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 68ch;
+      opacity: 0.92;
+      font-size: 0.95rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .tab {
+      border-radius: 999px;
+      padding: 0.48rem 0.95rem;
+      font-size: 0.86rem;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 820px) {
+      .filters { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .filters { grid-template-columns: 1fr; }
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 0.88rem;
+      padding: 0.52rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    textarea { min-height: 82px; resize: vertical; }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      flex: 1;
+      min-width: 140px;
+      max-width: 260px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card.done { border-color: var(--success); }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .badges { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.52rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--accent);
+    }
+
+    .badge-cat { background: var(--accent-soft); color: var(--accent); }
+    .badge-warn { background: var(--warning-soft); color: var(--warning); }
+    .badge-done { background: var(--success-soft); color: var(--success); }
+
+    .card h3 {
+      margin: 0;
+      font-size: 0.98rem;
+    }
+
+    .prompt {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .step-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      font-size: 0.86rem;
+    }
+
+    .step-box h4 {
+      margin: 0 0 0.35rem;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+    }
+
+    .step-box ol {
+      margin: 0.35rem 0;
+      padding-left: 1.2rem;
+    }
+
+    .sol-final {
+      margin-top: 0.45rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 15, 30, 0.6);
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      z-index: 60;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.25rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-header h3 { margin: 0; }
+
+    .teacher-bar {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning);
+      border-radius: 12px;
+      padding: 0.65rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.75rem 1rem 2.25rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .secret-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      opacity: 0.55;
+      cursor: default;
+      user-select: none;
+    }
+    .secret-trigger:hover { opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">FN</div>
+      <div>
+        <h1>Clases Favio Nivas</h1>
+        <p>Presencial & Virtual · Guías interactivas</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="themeBtn" aria-label="Cambiar tema">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="teacherBanner" class="teacher-bar hidden">
+      <span>Modo Docente activo (solo en este navegador)</span>
+      <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+        <button class="btn-sm" id="btnTogglePreview">Ver como alumno</button>
+        <button class="btn-sm" id="btnOpenTeacherPanel">Panel Docente</button>
+        <button class="btn-sm btn-danger" id="btnLogoutTeacher">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <span class="hero-badge">CBC UBA · Matemática 51</span>
+      <h2>Aprendé paso a paso con guías claras y ejercicios interactivos</h2>
+      <p>Filtrá por práctica o tipo de ejercicio, anotá tu planteo, desplegá la explicación paso a paso y marcá tu progreso mientras estudiás.</p>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="ejercicios">Ejercicios</button>
+      <button class="tab" data-tab="pasos">Guía de Resolución Paso a Paso</button>
+    </div>
+
+    <section class="panel">
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="Buscar ejercicio o tema..." />
+        <select id="unitFilter">
+          <option value="all">Todas las prácticas</option>
+        </select>
+        <select id="categoryFilter">
+          <option value="all">Todos los tipos</option>
+          <option value="Entrenamiento">Entrenamiento</option>
+          <option value="Tipo Parcial">Tipo Parcial</option>
+          <option value="Complementario">Complementario</option>
+        </select>
+        <select id="statusFilter">
+          <option value="all">Todos los estados</option>
+          <option value="pending">Pendientes</option>
+          <option value="done">Resueltos</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="stats">
+      <span id="countText">0 ejercicios</span>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <span id="progressText">0% completado</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+
+    <section id="exerciseGrid" class="grid"></section>
+  </main>
+
+  <footer>
+    <span id="secretTrigger" class="secret-trigger" title="">
+      <span>© 2026 Clases Favio Nivas</span>
+      <span aria-hidden="true">🔒</span>
+    </span>
+  </footer>
+
+  <!-- Modal Detalle / Resolución -->
+  <div id="detailModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Ejercicio</h3>
+        <button class="btn-sm" id="closeDetailBtn">Cerrar</button>
+      </div>
+      <div id="modalBadges" class="badges" style="margin-bottom:0.65rem;"></div>
+      <p id="modalPrompt" class="prompt" style="margin-bottom:0.85rem;"></p>
+
+      <div class="step-box" style="margin-bottom:0.85rem;">
+        <h4>Explicación y Paso a Paso</h4>
+        <div id="modalConcept" style="margin-bottom:0.35rem;"></div>
+        <ol id="modalSteps"></ol>
+        <div id="modalSolution" class="sol-final"></div>
+      </div>
+
+      <label for="studentNote">Tu planteo / notas (se guarda en tu navegador)</label>
+      <textarea id="studentNote" placeholder="Escribí tu desarrollo, dudas o resultado..."></textarea>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.85rem;gap:0.5rem;flex-wrap:wrap;">
+        <button id="modalToggleDone" class="btn-success">Marcar como resuelto</button>
+        <button id="modalSaveNote" class="btn-primary">Guardar nota</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal PIN Docente (sin pistas) -->
+  <div id="pinModal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:380px;">
+      <div class="modal-header">
+        <h3>Acceso restringido</h3>
+        <button class="btn-sm" id="closePinBtn">✕</button>
+      </div>
+      <label for="pinInput">Ingresá tu clave</label>
+      <input id="pinInput" type="password" autocomplete="off" />
+      <p id="pinError" style="color:var(--danger);font-size:0.82rem;margin:0.4rem 0 0;"></p>
+      <div style="display:flex;justify-content:flex-end;margin-top:0.9rem;">
+        <button id="pinSubmitBtn" class="btn-primary">Ingresar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Panel Docente -->
+  <div id="teacherModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Panel Docente — Matemática 51</h3>
+        <button class="btn-sm" id="closeTeacherBtn">Cerrar</button>
+      </div>
+
+      <div class="step-box" style="margin-bottom:1rem;">
+        <h4>Agregar / Editar ejercicio</h4>
+        <div class="form-grid">
+          <div>
+            <label>Práctica</label>
+            <select id="tUnit">
+              <option value="0">Práctica 0: Preliminares</option>
+              <option value="1">Práctica 1: Números reales e inecuaciones</option>
+              <option value="2">Práctica 2: Funciones, polinómicas y Bolzano</option>
+              <option value="3">Práctica 3: Homográficas, límites y asíntotas</option>
+              <option value="4">Práctica 4: Exponenciales, logarítmicas y trigonométricas</option>
+              <option value="5">Práctica 5: Derivadas y estudio de funciones</option>
+              <option value="6">Práctica 6: Integrales y áreas</option>
+            </select>
+          </div>
+          <div>
+            <label>Tipo</label>
+            <select id="tCat">
+              <option>Entrenamiento</option>
+              <option>Tipo Parcial</option>
+              <option>Complementario</option>
+            </select>
+          </div>
+          <div class="full">
+            <label>Título</label>
+            <input id="tTitle" placeholder="Ej: Ejercicio 1" />
+          </div>
+          <div class="full">
+            <label>Enunciado (acepta LaTeX entre $...$)</label>
+            <textarea id="tPrompt" placeholder="Ej: Resolver $2x+5=9$"></textarea>
+          </div>
+          <div class="full">
+            <label>Concepto clave</label>
+            <input id="tConcept" placeholder="Ej: Despeje lineal" />
+          </div>
+          <div class="full">
+            <label>Pasos (uno por línea)</label>
+            <textarea id="tSteps" placeholder="Restamos 5 en ambos miembros..."></textarea>
+          </div>
+          <div class="full">
+            <label>Solución final</label>
+            <input id="tSolution" placeholder="Ej: $x = 2$" />
+          </div>
+        </div>
+        <div style="display:flex;gap:0.5rem;margin-top:0.75rem;flex-wrap:wrap;">
+          <button id="tSaveExBtn" class="btn-primary">Guardar ejercicio</button>
+          <button id="tExportBtn" class="btn-soft">Exportar JSON</button>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <h4>Cambiar clave docente (SHA-256)</h4>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <input id="newPinInput" type="password" placeholder="Nueva clave" style="flex:1;min-width:160px;" />
+          <button id="changePinBtn" class="btn-soft">Actualizar clave</button>
+        </div>
+        <p id="pinChangeMsg" style="font-size:0.8rem;color:var(--success);margin:0.4
