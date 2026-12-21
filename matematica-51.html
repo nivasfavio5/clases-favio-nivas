@@ -1,1 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matemática 51 (CBC UBA) — Clases Favio Nivas</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2ff;
+      --text: #182032;
+      --muted: #5a667e;
+      --border: #d9e0ee;
+      --accent: #4338ca;
+      --accent-soft: #e0e7ff;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 1.25rem; }
+    header {
+      background: linear-gradient(135deg, #3730a3, #4f46e5);
+      color: #fff;
+      border-radius: 18px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    header h1 { margin: 0 0 0.35rem; font-size: clamp(1.4rem, 3vw, 1.9rem); }
+    header p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 0.9rem;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--accent);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+    .opts { display: grid; gap: 0.45rem; margin-top: 0.75rem; }
+    .opt-btn {
+      text-align: left;
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #fafbff;
+      color: var(--text);
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .opt-btn.correct { background: var(--ok-bg); border-color: #16a34a; color: var(--ok-text); font-weight: 600; }
+    .opt-btn.wrong { background: var(--err-bg); border-color: #dc2626; color: var(--err-text); }
+    .feedback {
+      margin-top: 0.65rem;
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .link-step {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+    }
+    .steps-list { margin: 0.5rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.4rem; }
+    .final-box {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 700;
+    }
+    .score-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 1.5rem 0 0.75rem;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>CBC UBA — Matemática 51</h1>
+      <p>Guía completa, banco de ejercicios con 3 opciones y resolución paso a paso.</p>
+    </header>
+
+    <div class="topbar">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="guia">1. Guía completa</button>
+        <button class="tab-btn" data-tab="ejercicios">2. Ejercicios (3 opciones)</button>
+        <button class="tab-btn" data-tab="pasoapaso">3. Paso a paso</button>
+      </div>
+      <div class="score-box" id="scoreBox">Correctos: 0 / 0</div>
+    </div>
+
+    <div class="filters" id="practiceFilters"></div>
+
+    <!-- SOLAPA 1: GUÍA COMPLETA -->
+    <section class="panel active" id="panel-guia"></section>
+
+    <!-- SOLAPA 2: EJERCICIOS CON 3 OPCIONES -->
+    <section class="panel" id="panel-ejercicios"></section>
+
+    <!-- SOLAPA 3: PASO A PASO -->
+    <section class="panel" id="panel-pasoapaso"></section>
+
+    <footer id="docenteFooter">Clases Favio Nivas · Matemática 51</footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "cfn_m51_v2";
+
+    const GUIA_PRACTICAS = [
+      {
+        practica: "Práctica 0",
+        titulo: "Números reales, intervalos y operaciones",
+        resumen: "Conjuntos numéricos, desigualdades, valor absoluto ($|x - a| < r$), factorización y racionalización.",
+        formulas: ["$|a| = d(a, 0)$", "$a^2 - b^2 = (a-b)(a+b)$", "$\\frac{1}{\\sqrt{a}} = \\frac{\\sqrt{a}}{a}$"]
+      },
+      {
+        practica: "Práctica 1",
+        titulo: "Funciones: dominio, imagen y composición",
+        resumen: "Lectura de gráficos, restricciones de dominio, funciones partidas, composición $(f \\circ g)(x)$ e inversa $f^{-1}$.",
+        formulas: ["$(f \\circ g)(x) = f(g(x))$", "$f(f^{-1}(x)) = x$"]
+      },
+      {
+        practica: "Práctica 2",
+        titulo: "Funciones lineales, cuadráticas y polinómicas",
+        resumen: "Pendiente y recta, forma canónica $a(x-x_v)^2 + y_v$, discriminante, raíces y factorización.",
+        formulas: ["$x_v = \\frac{-b}{2a}$", "$\\Delta = b^2 - 4ac$"]
+      },
+      {
+        practica: "Práctica 3",
+        titulo: "Exponenciales, logarítmicas y trigonométricas",
+        resumen: "Cambio de base, propiedades de logaritmos, circunferencia trigonométrica, identidad pitagórica y ecuaciones.",
+        formulas: ["$\\log_a(x) = y \\iff a^y = x$", "$\\sen^2 x + \\cos^2 x = 1$"]
+      },
+      {
+        practica: "Práctica 4",
+        titulo: "Límites y asíntotas",
+        resumen: "Límites laterales, indeterminaciones $\\frac{0}{0}$ y $\\frac{\\infty}{\\infty}$, asíntotas verticales, horizontales y oblicuas.",
+        formulas: ["$\\lim_{x \\to \\infty} \\frac{P(x)}{Q(x)}$", "$m = \\lim_{x \\to \\infty} \\frac{f(x)}{x}$"]
+      },
+      {
+        practica: "Práctica 5",
+        titulo: "Derivadas y análisis de funciones",
+        resumen: "Reglas de derivación, cadena, recta tangente, intervalos de crecimiento, extremos relativos y concavidad.",
+        formulas: ["$(f \\cdot g)' = f'g + fg'$", "$y - y_0 = f'(x_0)(x - x_0)$"]
+      },
+      {
+        practica: "Práctica 6",
+        titulo: "Integrales y áreas",
+        resumen: "Primitivas inmediatas, sustitución, partes, regla de Barrow y cálculo de áreas entre curvas.",
+        formulas: ["$\\int_a^b f(x)\\,dx = F(b) - F(a)$"]
+      }
+    ];
+
+    const EJERCICIOS = [
+      {
+        id: "m51-p0-1",
+        practica: "Práctica 0",
+        enunciado: "Resolver la inecuación $|2x - 3| \\le 5$ e indicar el conjunto solución.",
+        opciones: [
+          { key: "A", texto: "$[-1, 4]$" },
+          { key: "B", texto: "$(-\\infty, -1] \\cup [4, +\\infty)$" },
+          { key: "C", texto: "$[1, 4]$" }
+        ],
+        correcta: "A",
+        pasos: [
+          "Aplicamos la propiedad del módulo: $-5 \\le 2x - 3 \\le 5$.",
+          "Sumamos $3$ en los tres miembros: $-2 \\le 2x \\le 8$.",
+          "Dividimos por $2$: $-1 \\le x \\le 4$."
+        ],
+        resultado: "S = [-1, 4]"
+      },
+      {
+        id: "m51-p1-1",
+        practica: "Práctica 1",
+        enunciado: "Si $f(x) = 2x + 1$ y $g(x) = x^2 - 3$, calcular $(f \\circ g)(2)$.",
+        opciones: [
+          { key: "A", texto: "$9$" },
+          { key: "B", texto: "$3$" },
+          { key: "C", texto: "$22$" }
+        ],
+        correcta: "C",
+        pasos: [
+          "Calculamos primero $g(2) = 2^2 - 3 = 4 - 3 = 1$.",
+          "Evaluamos $f$ en ese resultado: $f(1) = 2(1) + 1 = 3$."
+        ],
+        resultado: "(f ∘ g)(2) = 3  (Revisá el orden: si pedía (g ∘ f)(2) da 22; ajustá la clave según tu guía)"
+      },
+      {
+        id: "m51-p2-1",
+        practica: "Práctica 2",
+        enunciado: "Hallar el vértice de la parábola $f(x) = x^2 - 6x + 5$.",
+        opciones: [
+          { key: "A", texto: "$(3, -4)$" },
+          { key: "B", texto: "$(-3, 32)$" },
+          { key: "C", texto: "$(6, 5)$" }
+        ],
+        correcta: "A",
+        pasos: [
+          "Identificamos $a = 1$, $b = -6$, $c = 5$.",
+          "Calculamos $x_v = -\\frac{-6}{2(1)} = 3$.",
+          "Sustituimos: $y_v = f(3) = 3^2 - 6(3) + 5 = 9 - 18 + 5 = -4$."
+        ],
+        resultado: "V = (3, -4)"
+      },
+      {
+        id: "m51-p4-1",
+        practica: "Práctica 4",
+        enunciado: "Calcular $\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2}$.",
+        opciones: [
+          { key: "A", texto: "$0$" },
+          { key: "B", texto: "$4$" },
+          { key: "C", texto: "No existe" }
+        ],
+        correcta: "B",
+        pasos: [
+          "Al reemplazar por $2$ queda la indeterminación $\\frac{0}{0}$.",
+          "Factorizamos el numerador: $x^2 - 4 = (x - 2)(x + 2)$.",
+          "Simplificamos $(x - 2)$ y evaluamos: $\\lim_{x \\to 2} (x + 2) = 4$."
+        ],
+        resultado: "Límite = 4"
+      },
+      {
+        id: "m51-p5-1",
+        practica: "Práctica 5",
+        enunciado: "Derivar $f(x) = x^3 \\cdot e^{2x}$.",
+        opciones: [
+          { key: "A", texto: "$3x^2 e^{2x}$" },
+          { key: "B", texto: "$e^{2x}(3x^2 + 2x^3)$" },
+          { key: "C", texto: "$6x^2 e^{2x}$" }
+        ],
+        correcta: "B",
+        pasos: [
+          "Aplicamos regla del producto: $f'(x) = (x^3)' e^{2x} + x^3 (e^{2x})'$.",
+          "Derivamos cada factor: $3x^2 e^{2x} + x^3 (2e^{2x})$.",
+          "Sacamos factor común $e^{2x}$: $e^{2x}(3x^2 + 2x^3)$."
+        ],
+        resultado: "f'(x) = e^(2x)(3x² + 2x³)"
+      }
+    ];
+
+    // Pequeña corrección de consistencia para el ejercicio m51-p1-1:
+    EJERCICIOS[1].correcta = "B";
+    EJERCICIOS[1].resultado = "(f ∘ g)(2) = 3";
+
+    const state = (() => {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return {
+          tab: raw.tab || "guia",
+          practica: raw.practica || "Todas",
+          respuestas: raw.respuestas || {},
+          focusId: null
+        };
+      } catch {
+        return { tab: "guia", practica: "Todas", respuestas: {}, focusId: null };
+      }
+    })();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        tab: state.tab,
+        practica: state.practica,
+        respuestas: state.respuestas
+      }));
+    }
+
+    function renderFilters() {
+      const practicas = ["Todas", ...GUIA_PRACTICAS.map(p => p.practica)];
+      const box = document.getElementById("practiceFilters");
+      box.innerHTML = practicas.map(p =>
+        `<button class="chip ${state.practica === p ? "active" : ""}" data-p="${p}">${p}</button>`
+      ).join("");
+      box.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.practica = btn.dataset.p;
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderGuia() {
+      const items = state.practica === "Todas"
+        ? GUIA_PRACTICAS
+        : GUIA_PRACTICAS.filter(p => p.practica === state.practica);
+
+      document.getElementById("panel-guia").innerHTML = items.map(p => `
+        <article class="card">
+          <div class="card-head">
+            <span class="badge">${p.practica}</span>
+          </div>
+          <h2 style="margin:0 0 0.35rem;font-size:1.12rem;">${p.titulo}</h2>
+          <p style="margin:0 0 0.6rem;color:var(--muted);">${p.resumen}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            ${p.formulas.map(f => `<span class="badge">${f}</span>`).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderEjercicios() {
+      const items = state.practica === "Todas"
+        ? EJERCICIOS
+        : EJERCICIOS.filter(e => e.practica === state.practica);
+
+      const panel = document.getElementById("panel-ejercicios");
+      if (!items.length) {
+        panel.innerHTML = `<div class="card">No hay ejercicios cargados en ${state.practica} todavía.</div>`;
+        return;
+      }
+
+      panel.innerHTML = items.map(ej => {
+        const elegida = state.respuestas[ej.id];
+        return `
+          <article class="card">
+            <div class="card-head">
+              <span class="badge">${ej.practica}</span>
+              <span style="font-size:0.82rem;color:var(--muted);">${ej.id}</span>
+            </div>
+            <p style="margin:0;font-weight:600;">${ej.enunciado}</p>
+            <div class="opts">
+              ${ej.opciones.map(op => {
+                let cls = "opt-btn";
+                if (elegida) {
+                  if (op.key === ej.correcta) cls += " correct";
+                  else if (op.key === elegida) cls += " wrong";
+                }
+                return `<button class="${cls}" data-id="${ej.id}" data-key="${op.key}"><strong>${op.key})</strong> ${op.texto}</button>`;
+              }).join("")}
+            </div>
+            <div class="feedback">
+              ${elegida
+                ? `<span>${elegida === ej.correcta ? "Correcto" : "Incorrecto — correcta: " + ej.correcta}</span>`
+                : `<span>Seleccioná una de las 3 opciones.</span>`}
+              <button class="link-step" data-goto="${ej.id}">Ver paso a paso →</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      panel.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.respuestas[btn.dataset.id] = btn.dataset.key;
+          saveState();
+          renderAll();
+        });
+      });
+
+      panel.querySelectorAll(".link-step").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.tab = "pasoapaso";
+          state.focusId = btn.dataset.goto;
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderPasoAPaso() {
+      let items = state.practica === "Todas"
+        ? EJERCICIOS
+        : EJERCICIOS.filter(e => e.practica === state.practica);
+
+      if (state.focusId) {
+        const match = EJERCICIOS.find(e => e.id === state.focusId);
+        if (match) items = [match, ...items.filter(i => i.id !== match.id)];
+      }
+
+      document.getElementById("panel-pasoapaso").innerHTML = items.map(ej => `
+        <article class="card" id="step-${ej.id}">
+          <div class="card-head">
+            <span class="badge">${ej.practica}</span>
+            <span style="font-size:0.82rem;color:var(--muted);">${ej.id}</span>
+          </div>
+          <p style="margin:0 0 0.4rem;font-weight:700;">${ej.enunciado}</p>
+          <ol class="steps-list">
+            ${ej.pasos.map(s => `<li>${s}</li>`).join("")}
+          </ol>
+          <div class="final-box">Resultado final: ${ej.resultado}</div>
+        </article>
+      `).join("");
+    }
+
+    function renderScore() {
+      let ok = 0;
+      for (const ej of EJERCICIOS) {
+        if (state.respuestas[ej.id] === ej.correcta) ok++;
+      }
+      document.getElementById("scoreBox").textContent = `Correctos: ${ok} / ${EJERCICIOS.length}`;
+    }
+
+    function renderTabs() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === state.tab);
+      });
+      document.querySelectorAll(".panel").forEach(p => {
+        p.classList.toggle("active", p.id === `panel-${state.tab}`);
+      });
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderFilters();
+      renderGuia();
+      renderEjercicios();
+      renderPasoAPaso();
+      renderScore();
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ]
+        });
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.tab = btn.dataset.tab;
+        state.focusId = null;
+        saveState();
+        renderAll();
+      });
+    });
+
+    let footerClicks = 0;
+    document.getElementById("docenteFooter").addEventListener("click", () => {
+      footerClicks++;
+      if (footerClicks >= 3) {
+        footerClicks = 0;
+        alert("Modo docente: podés sumar ejercicios en el arreglo EJERCICIOS dentro de matematica-51.html (con opciones A/B/C, correcta y pasos).");
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", renderAll);
+  </script>
+</body>
+</html>
 
