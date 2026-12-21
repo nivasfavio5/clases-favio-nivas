@@ -164,7 +164,7 @@
       padding: 1.5rem 0 0.75rem;
       user-select: none;
     }
-        /* --- SOLAPA 4: PIZARRÓN / CUADERNO --- */
+            /* --- SOLAPA 4: PIZARRÓN INTERACTIVO + CALCULADORA --- */
     .pad-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -182,40 +182,99 @@
       cursor: pointer;
     }
     .sym-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .sym-btn.calc-btn {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      padding: 0.4rem 1rem;
+    }
     .notebook {
       width: 100%;
       min-height: 290px;
-      padding: 0.25rem 1rem 1rem 2.2rem;
+      padding: 0.35rem 1rem 1rem 2.3rem;
       border: 1px solid var(--border);
       border-radius: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 1rem;
-      line-height: 2rem;
+      font-size: 1.1rem;
+      line-height: 2.35rem;
       color: var(--text);
-      resize: vertical;
+      overflow-y: auto;
       background-color: #fffdf7;
       background-image:
         linear-gradient(90deg, transparent 1.65rem, #fca5a5 1.65rem, #fca5a5 1.75rem, transparent 1.75rem),
-        repeating-linear-gradient(to bottom, transparent 0, transparent 1.93rem, #cbd5e1 1.93rem, #cbd5e1 2rem);
+        repeating-linear-gradient(to bottom, transparent 0, transparent 2.28rem, #cbd5e1 2.28rem, #cbd5e1 2.35rem);
       background-attachment: local;
-    }
-    .notebook:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
-    .pad-preview {
-      margin-top: 0.9rem;
-      padding: 1rem 1.2rem;
-      border-radius: 12px;
-      border: 1px dashed var(--accent);
-      background: var(--surface);
-      min-height: 80px;
-      line-height: 2;
       white-space: pre-wrap;
     }
+    .notebook:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
     .pad-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
       margin-top: 0.75rem;
     }
+    /* Cajitas matemáticas editables */
+    .m-box {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+    .m-slot {
+      display: inline-block;
+      min-width: 1.1ch;
+      padding: 0 2px;
+      border-bottom: 1px dashed #94a3b8;
+      text-align: center;
+      line-height: 1.2;
+      outline: none;
+    }
+    .m-slot:focus {
+      background: #e0e7ff;
+      border-bottom-color: #4338ca;
+      border-radius: 3px;
+    }
+    .m-frac {
+      flex-direction: column;
+      font-size: 0.85em;
+    }
+    .m-frac .m-num {
+      border-bottom: 1.5px solid var(--text);
+      padding: 0 4px 1px;
+    }
+    .m-frac .m-den {
+      padding: 1px 4px 0;
+    }
+    .m-sup .m-exp {
+      font-size: 0.7em;
+      vertical-align: super;
+      margin-bottom: 0.9em;
+    }
+    .m-root .m-idx {
+      font-size: 0.62em;
+      vertical-align: super;
+      margin-bottom: 0.85em;
+      margin-right: -2px;
+    }
+    .m-rad-sym { font-size: 1.15em; line-height: 1; }
+    .m-root .m-rad {
+      border-top: 1.5px solid var(--text);
+      padding-top: 1px;
+      margin-left: -1px;
+    }
+    .m-int .m-limits {
+      display: inline-flex;
+      flex-direction: column;
+      font-size: 0.6em;
+      line-height: 1;
+      margin-left: 1px;
+    }
+    .m-int .m-int-sym { font-size: 1.35em; line-height: 1; }
+    .m-res {
+      color: #166534;
+      font-weight: 700;
+    }
+
 
   </style>
 </head>
@@ -242,52 +301,50 @@
     <section class="panel active" id="panel-guia"></section>
     <section class="panel" id="panel-ejercicios"></section>
     <section class="panel" id="panel-resolucion"></section>
-    <section class="panel" id="panel-pizarron">
+        <section class="panel" id="panel-pizarron">
       <div class="card">
         <div class="card-head">
-          <span class="badge">Hoja de resolución</span>
-          <span style="font-size:0.82rem;color:var(--muted);">Se guarda automáticamente en tu navegador</span>
+          <span class="badge">Hoja de resolución + Calculadora</span>
+          <span style="font-size:0.82rem;color:var(--muted);">Hacé clic en cualquier número para editarlo · Apretá = para calcular</span>
         </div>
 
-                <div class="pad-toolbar" id="padToolbar">
-          <button class="sym-btn" data-ins="a/b">a/b</button>
-          <button class="sym-btn" data-ins="xⁿ">xⁿ</button>
-          <button class="sym-btn" data-ins="√x">√x</button>
-          <button class="sym-btn" data-ins="∛x">∛x</button>
-          <button class="sym-btn" data-ins="lim">lim</button>
-          <button class="sym-btn" data-ins="∫ᵃᵇ">∫ᵃᵇ</button>
-          <button class="sym-btn" data-ins="∫">∫</button>
-          <button class="sym-btn" data-ins="f'(x)">f'(x)</button>
-          <button class="sym-btn" data-ins="ln">ln</button>
-          <button class="sym-btn" data-ins="eˣ">eˣ</button>
-          <button class="sym-btn" data-ins="sen">sen</button>
-          <button class="sym-btn" data-ins="cos">cos</button>
-          <button class="sym-btn" data-ins="π">π</button>
-          <button class="sym-btn" data-ins="∞">∞</button>
-          <button class="sym-btn" data-ins="≤">≤</button>
-          <button class="sym-btn" data-ins="≥">≥</button>
-          <button class="sym-btn" data-ins="≠">≠</button>
-          <button class="sym-btn" data-ins="∈">∈</button>
-          <button class="sym-btn" data-ins="∪">∪</button>
-          <button class="sym-btn" data-ins="∅">∅</button>
-          <button class="sym-btn" data-ins="ℝ">ℝ</button>
-          <button class="sym-btn" data-ins="⇒">⇒</button>
-          <button class="sym-btn" data-ins="±">±</button>
+        <div class="pad-toolbar" id="padToolbar">
+          <button class="sym-btn" data-type="frac">a/b</button>
+          <button class="sym-btn" data-type="pow">xⁿ</button>
+          <button class="sym-btn" data-type="sqrt">√x</button>
+          <button class="sym-btn" data-type="nroot">∛x</button>
+          <button class="sym-btn" data-type="lim">lim</button>
+          <button class="sym-btn" data-type="intdef">∫ᵃᵇ</button>
+          <button class="sym-btn" data-type="text" data-ins="∫">∫</button>
+          <button class="sym-btn" data-type="deriv">f'(x)</button>
+          <button class="sym-btn" data-type="func" data-fn="ln">ln()</button>
+          <button class="sym-btn" data-type="exp">eˣ</button>
+          <button class="sym-btn" data-type="func" data-fn="sen">sen()</button>
+          <button class="sym-btn" data-type="func" data-fn="cos">cos()</button>
+          <button class="sym-btn" data-type="text" data-ins="π">π</button>
+          <button class="sym-btn" data-type="text" data-ins="∞">∞</button>
+          <button class="sym-btn" data-type="text" data-ins="≤">≤</button>
+          <button class="sym-btn" data-type="text" data-ins="≥">≥</button>
+          <button class="sym-btn" data-type="text" data-ins="≠">≠</button>
+          <button class="sym-btn" data-type="text" data-ins="∈">∈</button>
+          <button class="sym-btn" data-type="text" data-ins="∪">∪</button>
+          <button class="sym-btn" data-type="text" data-ins="∅">∅</button>
+          <button class="sym-btn" data-type="text" data-ins="ℝ">ℝ</button>
+          <button class="sym-btn" data-type="text" data-ins="⇒">⇒</button>
+          <button class="sym-btn" data-type="text" data-ins="±">±</button>
+          <button class="sym-btn calc-btn" id="btnCalcLine" title="Calcular el renglón actual">=</button>
         </div>
 
-
-        <textarea id="mathPad" class="notebook" placeholder="Escribí acá tu desarrollo paso a paso. Podés usar los botones de arriba o escribir directo en $...$"></textarea>
+        <div id="mathPad" class="notebook" contenteditable="true" spellcheck="false"></div>
 
         <div class="pad-actions">
-          <button class="tab-btn" id="btnNewLine">Nuevo renglón con $</button>
-          <button class="tab-btn" id="btnCopyPad">Copiar desarrollo</button>
+          <button class="tab-btn" id="btnCalcBottom">= Calcular renglón</button>
+          <button class="tab-btn" id="btnNewLine">Nuevo renglón</button>
           <button class="tab-btn" id="btnClearPad">Limpiar hoja</button>
         </div>
-
-        <div style="margin-top:0.9rem;font-size:0.85rem;font-weight:700;color:var(--muted);">Vista previa matemática:</div>
-        <div class="pad-preview" id="padPreview"></div>
       </div>
     </section>
+
     <footer id="docenteFooter">Clases Favio Nivas · Matemática 51</footer>
   </div>
 
@@ -1620,65 +1677,163 @@
         footerClicks = 0;
         alert("Modo docente: sumá los bloques de ejercicios debajo de // PEGAR PRÁCTICAS 1 A 6 ACÁ.");
       }
-    });
-        // --- LÓGICA DEL PIZARRÓN ---
-    const PAD_KEY = "cfn_m51_pad_v1";
+    // --- LÓGICA DEL PIZARRÓN EDITABLE + CALCULADORA ---
+    const PAD_KEY = "cfn_m51_pad_v2";
     const mathPad = document.getElementById("mathPad");
-    const padPreview = document.getElementById("padPreview");
 
-    function updatePadPreview() {
-      const text = mathPad.value || "";
-      padPreview.textContent = text;
-      renderMathSafe();
+    function savePad() {
+      localStorage.setItem(PAD_KEY, mathPad.innerHTML);
     }
 
-    mathPad.value = localStorage.getItem(PAD_KEY) || "";
-    mathPad.addEventListener("input", () => {
-      localStorage.setItem(PAD_KEY, mathPad.value);
-      updatePadPreview();
-    });
+    mathPad.innerHTML = localStorage.getItem(PAD_KEY) || "<div></div>";
+    mathPad.addEventListener("input", savePad);
 
-    document.getElementById("padToolbar").querySelectorAll(".sym-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const toInsert = btn.dataset.ins;
-        const start = mathPad.selectionStart;
-        const end = mathPad.selectionEnd;
-        const val = mathPad.value;
+    function makeTemplateHTML(type, btn) {
+      switch (type) {
+        case "frac":
+          return `<span class="m-box m-frac" contenteditable="false"><span class="m-slot m-num" contenteditable="true">a</span><span class="m-slot m-den" contenteditable="true">b</span></span>​`;
+        case "pow":
+          return `<span class="m-box m-sup" contenteditable="false"><span class="m-slot m-base" contenteditable="true">x</span><span class="m-slot m-exp" contenteditable="true">n</span></span>​`;
+        case "exp":
+          return `<span class="m-box m-sup" contenteditable="false"><span>e</span><span class="m-slot m-exp" contenteditable="true">x</span></span>​`;
+        case "sqrt":
+          return `<span class="m-box m-root" contenteditable="false"><span class="m-rad-sym">√</span><span class="m-slot m-rad" contenteditable="true">x</span></span>​`;
+        case "nroot":
+          return `<span class="m-box m-root" contenteditable="false"><span class="m-slot m-idx" contenteditable="true">3</span><span class="m-rad-sym">√</span><span class="m-slot m-rad" contenteditable="true">x</span></span>​`;
+        case "intdef":
+          return `<span class="m-box m-int" contenteditable="false"><span class="m-int-sym">∫</span><span class="m-limits"><span class="m-slot m-top" contenteditable="true">b</span><span class="m-slot m-bot" contenteditable="true">a</span></span></span>​`;
+        case "lim":
+          return `<span class="m-box" contenteditable="false"><span>lim</span><span class="m-slot m-sub" style="font-size:0.65em;vertical-align:sub;margin-top:0.7em;" contenteditable="true">x→0</span></span>​`;
+        case "deriv":
+          return `<span class="m-box" contenteditable="false"><span class="m-slot" contenteditable="true">f</span>'(<span class="m-slot" contenteditable="true">x</span>)</span>​`;
+        case "func":
+          return `<span class="m-box" contenteditable="false"><span>${btn.dataset.fn}(</span><span class="m-slot" contenteditable="true">x</span><span>)</span></span>​`;
+        default:
+          return btn.dataset.ins || "";
+      }
+    }
 
-        mathPad.value = val.slice(0, start) + toInsert + val.slice(end);
-        const newPos = start + toInsert.length;
-        mathPad.focus();
-        mathPad.setSelectionRange(newPos, newPos);
-        localStorage.setItem(PAD_KEY, mathPad.value);
-        updatePadPreview();
+    function insertAtCursor(html) {
+      mathPad.focus();
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount || !mathPad.contains(sel.anchorNode)) {
+        const range = document.createRange();
+        range.selectNodeContents(mathPad);
+        range.collapse(false);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+      document.execCommand("insertHTML", false, html);
+      savePad();
+    }
+
+    document.getElementById("padToolbar").querySelectorAll(".sym-btn[data-type]").forEach(btn => {
+      btn.addEventListener("mousedown", e => {
+        e.preventDefault(); // mantiene el cursor en la hoja
+        insertAtCursor(makeTemplateHTML(btn.dataset.type, btn));
       });
     });
+
+    // Convierte un nodo (incluyendo cajitas editables) a expresión JS evaluable
+    function nodeToExpr(node) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        return node.textContent.replace(/\u200B/g, "");
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) return "";
+      if (node.classList.contains("m-frac")) {
+        const num = nodeToExpr(node.querySelector(".m-num"));
+        const den = nodeToExpr(node.querySelector(".m-den"));
+        return `((${num})/(${den}))`;
+      }
+      if (node.classList.contains("m-sup")) {
+        const base = node.querySelector(".m-base") ? nodeToExpr(node.querySelector(".m-base")) : "Math.E";
+        const exp = nodeToExpr(node.querySelector(".m-exp"));
+        return `Math.pow(${base},${exp})`;
+      }
+      if (node.classList.contains("m-root")) {
+        const idxEl = node.querySelector(".m-idx");
+        const idx = idxEl ? nodeToExpr(idxEl) : "2";
+        const rad = nodeToExpr(node.querySelector(".m-rad"));
+        return `Math.pow(${rad},1/(${idx}))`;
+      }
+      let out = "";
+      node.childNodes.forEach(ch => { out += nodeToExpr(ch); });
+      return out;
+    }
+
+    function getCurrentLineEl() {
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount) return null;
+      let node = sel.anchorNode;
+      while (node && node !== mathPad) {
+        if (node.parentNode === mathPad) return node;
+        node = node.parentNode;
+      }
+      return mathPad.lastElementChild || mathPad;
+    }
+
+    function calcularRenglon() {
+      const line = getCurrentLineEl();
+      if (!line) return;
+      let expr = nodeToExpr(line)
+        .replace(/,/g, ".")
+        .replace(/π/g, "Math.PI")
+        .replace(/ln\s*\(/gi, "Math.log(")
+        .replace(/sen\s*\(/gi, "Math.sin(")
+        .replace(/cos\s*\(/gi, "Math.cos(")
+        .replace(/tan\s*\(/gi, "Math.tan(")
+        .replace(/×|·/g, "*")
+        .replace(/÷/g, ":")
+        .replace(/\^/g, "**")
+        .replace(/=/g, "");
+
+      expr = expr.replace(/:/g, "/").trim();
+      if (!expr) return;
+
+      try {
+        // Solo permite caracteres matemáticos seguros
+        const res = Function(`"use strict"; return (${expr});`)();
+        if (typeof res === "number" && Number.isFinite(res)) {
+          const rounded = Number.isInteger(res) ? res : Number(res.toFixed(6));
+          const span = document.createElement("span");
+          span.className = "m-res";
+          span.textContent = ` = ${rounded}`;
+          line.appendChild(span);
+          savePad();
+        } else {
+          alert("No se pudo calcular ese renglón (revisá que tenga solo números y operaciones).");
+        }
+      } catch {
+        alert("Revisá la expresión del renglón antes de apretar =.");
+      }
+    }
+
+    document.getElementById("btnCalcLine").addEventListener("mousedown", e => {
+      e.preventDefault();
+      calcularRenglon();
+    });
+    document.getElementById("btnCalcBottom").addEventListener("click", calcularRenglon);
 
     document.getElementById("btnNewLine").addEventListener("click", () => {
-      const pos = mathPad.selectionStart;
-      const val = mathPad.value;
-      mathPad.value = val.slice(0, pos) + "\n" + val.slice(pos);
+      const div = document.createElement("div");
+      div.innerHTML = "<br>";
+      mathPad.appendChild(div);
+      const range = document.createRange();
+      range.setStart(div, 0);
+      range.collapse(true);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
       mathPad.focus();
-      mathPad.setSelectionRange(pos + 1, pos + 1);
-      localStorage.setItem(PAD_KEY, mathPad.value);
-      updatePadPreview();
-    });
-
-    document.getElementById("btnCopyPad").addEventListener("click", () => {
-      navigator.clipboard.writeText(mathPad.value).then(() => {
-        alert("Desarrollo copiado al portapapeles.");
-      });
+      savePad();
     });
 
     document.getElementById("btnClearPad").addEventListener("click", () => {
       if (confirm("¿Querés borrar toda la hoja?")) {
-        mathPad.value = "";
+        mathPad.innerHTML = "<div></div>";
         localStorage.removeItem(PAD_KEY);
-        updatePadPreview();
       }
     });
-
-    updatePadPreview();
 
     window.addEventListener("load", renderAll);
   </script>
