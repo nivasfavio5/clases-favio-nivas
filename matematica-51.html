@@ -29,7 +29,7 @@
       background: var(--bg);
       color: var(--text);
     }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 1.25rem; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 1.25rem; }
     header {
       background: linear-gradient(135deg, #3730a3, #4f46e5);
       color: #fff;
@@ -52,7 +52,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 0.6rem 1rem;
+      padding: 0.6rem 1.1rem;
       border-radius: 10px;
       font-weight: 600;
       cursor: pointer;
@@ -170,14 +170,14 @@
   <div class="wrap">
     <header>
       <h1>CBC UBA — Matemática 51</h1>
-      <p>Guía completa, banco de ejercicios con 3 opciones y resolución paso a paso.</p>
+      <p>Cátedra Única · Guía completa, Ejercicios y Resolución.</p>
     </header>
 
     <div class="topbar">
       <div class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="guia">1. Guía completa</button>
-        <button class="tab-btn" data-tab="ejercicios">2. Ejercicios (3 opciones)</button>
-        <button class="tab-btn" data-tab="pasoapaso">3. Paso a paso</button>
+        <button class="tab-btn" data-tab="ejercicios">2. Ejercicios</button>
+        <button class="tab-btn" data-tab="resolucion">3. Resolución</button>
       </div>
       <div class="score-box" id="scoreBox">Correctos: 0 / 0</div>
     </div>
@@ -187,153 +187,199 @@
     <!-- SOLAPA 1: GUÍA COMPLETA -->
     <section class="panel active" id="panel-guia"></section>
 
-    <!-- SOLAPA 2: EJERCICIOS CON 3 OPCIONES -->
+    <!-- SOLAPA 2: EJERCICIOS -->
     <section class="panel" id="panel-ejercicios"></section>
 
-    <!-- SOLAPA 3: PASO A PASO -->
-    <section class="panel" id="panel-pasoapaso"></section>
+    <!-- SOLAPA 3: RESOLUCIÓN -->
+    <section class="panel" id="panel-resolucion"></section>
 
     <footer id="docenteFooter">Clases Favio Nivas · Matemática 51</footer>
   </div>
 
   <script>
-    const STORAGE_KEY = "cfn_m51_v2";
+    const STORAGE_KEY = "cfn_m51_v3";
 
     const GUIA_PRACTICAS = [
       {
         practica: "Práctica 0",
-        titulo: "Números reales, intervalos y operaciones",
-        resumen: "Conjuntos numéricos, desigualdades, valor absoluto ($|x - a| < r$), factorización y racionalización.",
-        formulas: ["$|a| = d(a, 0)$", "$a^2 - b^2 = (a-b)(a+b)$", "$\\frac{1}{\\sqrt{a}} = \\frac{\\sqrt{a}}{a}$"]
+        titulo: "Unidad 0: Preliminares — Repaso de operatoria, ecuaciones y problemas",
+        resumen: "Cálculo de potencias, fracciones, ecuaciones lineales y racionales, desarrollo de cuadrados, factorización y traducción de enunciados geométricos (páginas 3 a 5 del PDF)."
       },
       {
         practica: "Práctica 1",
-        titulo: "Funciones: dominio, imagen y composición",
-        resumen: "Lectura de gráficos, restricciones de dominio, funciones partidas, composición $(f \\circ g)(x)$ e inversa $f^{-1}$.",
-        formulas: ["$(f \\circ g)(x) = f(g(x))$", "$f(f^{-1}(x)) = x$"]
+        titulo: "Unidad 1: El número real, inecuaciones, intervalos, distancia y módulo",
+        resumen: "Representación en la recta real, inecuaciones lineales y racionales, módulo, distancia entre puntos en el plano, perímetros, ejercicios tipo parcial y complementarios (páginas 6 a 8 del PDF)."
       },
       {
         practica: "Práctica 2",
-        titulo: "Funciones lineales, cuadráticas y polinómicas",
-        resumen: "Pendiente y recta, forma canónica $a(x-x_v)^2 + y_v$, discriminante, raíces y factorización.",
-        formulas: ["$x_v = \\frac{-b}{2a}$", "$\\Delta = b^2 - 4ac$"]
+        titulo: "Unidad 2: Funciones lineales, cuadráticas, polinómicas, composición e inversa",
+        resumen: "Dominio e imagen, rectas, parábolas, intersecciones, funciones polinómicas, composición, función inversa, teorema de Bolzano y aproximación de raíces (páginas 9 a 15 del PDF)."
       },
       {
         practica: "Práctica 3",
-        titulo: "Exponenciales, logarítmicas y trigonométricas",
-        resumen: "Cambio de base, propiedades de logaritmos, circunferencia trigonométrica, identidad pitagórica y ecuaciones.",
-        formulas: ["$\\log_a(x) = y \\iff a^y = x$", "$\\sen^2 x + \\cos^2 x = 1$"]
+        titulo: "Unidad 3: Funciones homográficas, límite de funciones y asíntotas",
+        resumen: "Dominio, imagen, ceros, positividad y negatividad, composición e inversa de homográficas, límites al infinito, límites laterales y asíntotas verticales/horizontales (páginas 16 a 21 del PDF)."
       },
       {
         practica: "Práctica 4",
-        titulo: "Límites y asíntotas",
-        resumen: "Límites laterales, indeterminaciones $\\frac{0}{0}$ y $\\frac{\\infty}{\\infty}$, asíntotas verticales, horizontales y oblicuas.",
-        formulas: ["$\\lim_{x \\to \\infty} \\frac{P(x)}{Q(x)}$", "$m = \\lim_{x \\to \\infty} \\frac{f(x)}{x}$"]
+        titulo: "Unidad 4: Funciones exponenciales, logarítmicas y trigonométricas",
+        resumen: "Ecuaciones exponenciales y logarítmicas, dominio, imagen, asíntotas, funciones inversas, valores notables, ecuaciones trigonométricas, máximos, mínimos, amplitud y período (páginas 22 a 25 del PDF)."
       },
       {
         practica: "Práctica 5",
-        titulo: "Derivadas y análisis de funciones",
-        resumen: "Reglas de derivación, cadena, recta tangente, intervalos de crecimiento, extremos relativos y concavidad.",
-        formulas: ["$(f \\cdot g)' = f'g + fg'$", "$y - y_0 = f'(x_0)(x - x_0)$"]
+        titulo: "Unidad 5: Derivadas, recta tangente y estudio de funciones",
+        resumen: "Reglas de derivación, regla de la cadena, recta tangente, intervalos de crecimiento y decrecimiento, extremos locales, asíntotas y problemas de optimización (páginas 26 a 29 del PDF)."
       },
       {
         practica: "Práctica 6",
-        titulo: "Integrales y áreas",
-        resumen: "Primitivas inmediatas, sustitución, partes, regla de Barrow y cálculo de áreas entre curvas.",
-        formulas: ["$\\int_a^b f(x)\\,dx = F(b) - F(a)$"]
+        titulo: "Unidad 6: Integrales, sustitución, partes, regla de Barrow y áreas",
+        resumen: "Primitivas inmediatas, método de sustitución, integración por partes, integral definida, regla de Barrow, cálculo de áreas entre curvas y aplicaciones de física (páginas 30 a 35 del PDF)."
       }
     ];
 
     const EJERCICIOS = [
+      // ================= PRÁCTICA 0 =================
       {
-        id: "m51-p0-1",
-        practica: "Práctica 0",
-        enunciado: "Resolver la inecuación $|2x - 3| \\le 5$ e indicar el conjunto solución.",
-        opciones: [
-          { key: "A", texto: "$[-1, 4]$" },
-          { key: "B", texto: "$(-\\infty, -1] \\cup [4, +\\infty)$" },
-          { key: "C", texto: "$[1, 4]$" }
-        ],
-        correcta: "A",
-        pasos: [
-          "Aplicamos la propiedad del módulo: $-5 \\le 2x - 3 \\le 5$.",
-          "Sumamos $3$ en los tres miembros: $-2 \\le 2x \\le 8$.",
-          "Dividimos por $2$: $-1 \\le x \\le 4$."
-        ],
-        resultado: "S = [-1, 4]"
+        id: "P0-Ej1a", practica: "Práctica 0", enunciado: "Calcular $-3^{3}$.",
+        opciones: [{ key: "A", texto: "$-27$" }, { key: "B", texto: "$27$" }, { key: "C", texto: "$-9$" }], correcta: "A",
+        pasos: ["El signo menos está fuera de la potencia: $-(3^3)$.", "Calculamos $3^3 = 27$ y aplicamos el signo."], resultado: "-27"
       },
       {
-        id: "m51-p1-1",
-        practica: "Práctica 1",
-        enunciado: "Si $f(x) = 2x + 1$ y $g(x) = x^2 - 3$, calcular $(f \\circ g)(2)$.",
-        opciones: [
-          { key: "A", texto: "$9$" },
-          { key: "B", texto: "$3$" },
-          { key: "C", texto: "$22$" }
-        ],
-        correcta: "C",
-        pasos: [
-          "Calculamos primero $g(2) = 2^2 - 3 = 4 - 3 = 1$.",
-          "Evaluamos $f$ en ese resultado: $f(1) = 2(1) + 1 = 3$."
-        ],
-        resultado: "(f ∘ g)(2) = 3  (Revisá el orden: si pedía (g ∘ f)(2) da 22; ajustá la clave según tu guía)"
+        id: "P0-Ej1b", practica: "Práctica 0", enunciado: "Calcular $(-3)^{3}$.",
+        opciones: [{ key: "A", texto: "$27$" }, { key: "B", texto: "$-27$" }, { key: "C", texto: "$-9$" }], correcta: "B",
+        pasos: ["Multiplicamos $-3$ por sí mismo tres veces: $(-3)(-3)(-3) = 9(-3) = -27$."], resultado: "-27"
       },
       {
-        id: "m51-p2-1",
-        practica: "Práctica 2",
-        enunciado: "Hallar el vértice de la parábola $f(x) = x^2 - 6x + 5$.",
-        opciones: [
-          { key: "A", texto: "$(3, -4)$" },
-          { key: "B", texto: "$(-3, 32)$" },
-          { key: "C", texto: "$(6, 5)$" }
-        ],
-        correcta: "A",
-        pasos: [
-          "Identificamos $a = 1$, $b = -6$, $c = 5$.",
-          "Calculamos $x_v = -\\frac{-6}{2(1)} = 3$.",
-          "Sustituimos: $y_v = f(3) = 3^2 - 6(3) + 5 = 9 - 18 + 5 = -4$."
-        ],
-        resultado: "V = (3, -4)"
+        id: "P0-Ej1c", practica: "Práctica 0", enunciado: "Calcular $-2^{4}$.",
+        opciones: [{ key: "A", texto: "$16$" }, { key: "B", texto: "$-16$" }, { key: "C", texto: "$-8$" }], correcta: "B",
+        pasos: ["Sin paréntesis, la potencia afecta solo al $2$: $-(2^4) = -16$."], resultado: "-16"
       },
       {
-        id: "m51-p4-1",
-        practica: "Práctica 4",
-        enunciado: "Calcular $\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2}$.",
-        opciones: [
-          { key: "A", texto: "$0$" },
-          { key: "B", texto: "$4$" },
-          { key: "C", texto: "No existe" }
-        ],
-        correcta: "B",
-        pasos: [
-          "Al reemplazar por $2$ queda la indeterminación $\\frac{0}{0}$.",
-          "Factorizamos el numerador: $x^2 - 4 = (x - 2)(x + 2)$.",
-          "Simplificamos $(x - 2)$ y evaluamos: $\\lim_{x \\to 2} (x + 2) = 4$."
-        ],
-        resultado: "Límite = 4"
+        id: "P0-Ej1-inv", practica: "Práctica 0", enunciado: "Calcular $(-\\frac{1}{2})^{-1}$.",
+        opciones: [{ key: "A", texto: "$-2$" }, { key: "B", texto: "$2$" }, { key: "C", texto: "$-\\frac{1}{2}$" }], correcta: "A",
+        pasos: ["El exponente $-1$ invierte la fracción manteniendo el signo: $-\\frac{2}{1} = -2$."], resultado: "-2"
       },
       {
-        id: "m51-p5-1",
-        practica: "Práctica 5",
-        enunciado: "Derivar $f(x) = x^3 \\cdot e^{2x}$.",
-        opciones: [
-          { key: "A", texto: "$3x^2 e^{2x}$" },
-          { key: "B", texto: "$e^{2x}(3x^2 + 2x^3)$" },
-          { key: "C", texto: "$6x^2 e^{2x}$" }
-        ],
-        correcta: "B",
-        pasos: [
-          "Aplicamos regla del producto: $f'(x) = (x^3)' e^{2x} + x^3 (e^{2x})'$.",
-          "Derivamos cada factor: $3x^2 e^{2x} + x^3 (2e^{2x})$.",
-          "Sacamos factor común $e^{2x}$: $e^{2x}(3x^2 + 2x^3)$."
-        ],
-        resultado: "f'(x) = e^(2x)(3x² + 2x³)"
+        id: "P0-Ej1-div", practica: "Práctica 0", enunciado: "Calcular $\\frac{1}{2} : 3$ y $3 : \\frac{1}{2}$.",
+        opciones: [{ key: "A", texto: "$\\frac{1}{6}$ y $6$" }, { key: "B", texto: "$\\frac{3}{2}$ y $\\frac{2}{3}$" }, { key: "C", texto: "$6$ y $\\frac{1}{6}$" }], correcta: "A",
+        pasos: ["$\\frac{1}{2} : 3 = \\frac{1}{2} \\cdot \\frac{1}{3} = \\frac{1}{6}$.", "$3 : \\frac{1}{2} = 3 \\cdot 2 = 6$."], resultado: "1/6 y 6"
+      },
+      {
+        id: "P0-Ej2a", practica: "Práctica 0", enunciado: "Resolver $\\frac{5}{6}+\\frac{2}{3}-(\\frac{3}{4}+\\frac{1}{6})$.",
+        opciones: [{ key: "A", texto: "$\\frac{7}{12}$" }, { key: "B", texto: "$\\frac{11}{12}$" }, { key: "C", texto: "$\\frac{5}{12}$" }], correcta: "A",
+        pasos: ["Paréntesis: $\\frac{3}{4}+\\frac{1}{6} = \\frac{9+2}{12} = \\frac{11}{12}$.", "Suma: $\\frac{5}{6}+\\frac{2}{3} = \\frac{9}{6} = \\frac{18}{12}$.", "Resta: $\\frac{18}{12}-\\frac{11}{12} = \\frac{7}{12}$."], resultado: "7/12"
+      },
+      {
+        id: "P0-Ej2c", practica: "Práctica 0", enunciado: "Resolver $[(\\frac{2}{5})^{6}:(\\frac{2}{5})^{4}]$.",
+        opciones: [{ key: "A", texto: "$\\frac{4}{25}$" }, { key: "B", texto: "$\\frac{2}{5}$" }, { key: "C", texto: "$\\frac{8}{125}$" }], correcta: "A",
+        pasos: ["Cociente de potencias de igual base: se restan los exponentes $6 - 4 = 2$.", "$(\\frac{2}{5})^2 = \\frac{4}{25}$."], resultado: "4/25"
+      },
+      {
+        id: "P0-Ej2d", practica: "Práctica 0", enunciado: "Resolver $(8^{\\frac{4}{9}})^{-\\frac{3}{2}}$.",
+        opciones: [{ key: "A", texto: "$\\frac{1}{4}$" }, { key: "B", texto: "$4$" }, { key: "C", texto: "$\\frac{1}{2}$" }], correcta: "A",
+        pasos: ["Multiplicamos exponentes: $\\frac{4}{9} \\cdot (-\\frac{3}{2}) = -\\frac{2}{3}$.", "$8^{-2/3} = (2^3)^{-2/3} = 2^{-2} = \\frac{1}{4}$."], resultado: "1/4"
+      },
+      {
+        id: "P0-Ej2f", practica: "Práctica 0", enunciado: "Resolver $\\frac{4+5^{3}-9}{10^{2}-70}$.",
+        opciones: [{ key: "A", texto: "$4$" }, { key: "B", texto: "$3$" }, { key: "C", texto: "$5$" }], correcta: "A",
+        pasos: ["Numerador: $4 + 125 - 9 = 120$.", "Denominador: $100 - 70 = 30$.", "$120 / 30 = 4$."], resultado: "4"
+      },
+      {
+        id: "P0-Ej2h", practica: "Práctica 0", enunciado: "Resolver $(-\\frac{1}{5})^{0}+\\sqrt[3]{-\\frac{27}{8}}$.",
+        opciones: [{ key: "A", texto: "$-\\frac{1}{2}$" }, { key: "B", texto: "$\\frac{1}{2}$" }, { key: "C", texto: "$\\frac{5}{2}$" }], correcta: "A",
+        pasos: ["$(-\\frac{1}{5})^0 = 1$ y $\\sqrt[3]{-\\frac{27}{8}} = -\\frac{3}{2}$.", "$1 - \\frac{3}{2} = -\\frac{1}{2}$."], resultado: "-1/2"
+      },
+      {
+        id: "P0-Ej3a", practica: "Práctica 0", enunciado: "Resolver $2x+5=9$.",
+        opciones: [{ key: "A", texto: "$x=2$" }, { key: "B", texto: "$x=7$" }, { key: "C", texto: "$x=-2$" }], correcta: "A",
+        pasos: ["$2x = 9 - 5 = 4$.", "$x = 4/2 = 2$."], resultado: "x = 2"
+      },
+      {
+        id: "P0-Ej3b", practica: "Práctica 0", enunciado: "Resolver $5-3(x+1)=3$.",
+        opciones: [{ key: "A", texto: "$x=-\\frac{1}{3}$" }, { key: "B", texto: "$x=\\frac{1}{3}$" }, { key: "C", texto: "$x=1$" }], correcta: "A",
+        pasos: ["Distribuimos: $5 - 3x - 3 = 3 \\Rightarrow 2 - 3x = 3$.", "$-3x = 1 \\Rightarrow x = -\\frac{1}{3}$."], resultado: "x = -1/3"
+      },
+      {
+        id: "P0-Ej3c", practica: "Práctica 0", enunciado: "Resolver $3-\\frac{x}{2}=-5x+7$.",
+        opciones: [{ key: "A", texto: "$x=\\frac{8}{9}$" }, { key: "B", texto: "$x=\\frac{9}{8}$" }, { key: "C", texto: "$x=\\frac{4}{9}$" }], correcta: "A",
+        pasos: ["Agrupamos: $5x - \\frac{x}{2} = 7 - 3 \\Rightarrow \\frac{9}{2}x = 4$.", "$x = \\frac{8}{9}$."], resultado: "x = 8/9"
+      },
+      {
+        id: "P0-Ej3d", practica: "Práctica 0", enunciado: "Resolver $\\frac{5}{x}+2=3$.",
+        opciones: [{ key: "A", texto: "$x=5$" }, { key: "B", texto: "$x=1$" }, { key: "C", texto: "$x=\\frac{1}{5}$" }], correcta: "A",
+        pasos: ["Restamos 2: $\\frac{5}{x} = 1$.", "Multiplicamos por $x$ (con $x \\ne 0$): $x = 5$."], resultado: "x = 5"
+      },
+      {
+        id: "P0-Ej3e", practica: "Práctica 0", enunciado: "Resolver $3+x=x-2$.",
+        opciones: [{ key: "A", texto: "Sin solución ($\\emptyset$)" }, { key: "B", texto: "$x=0$" }, { key: "C", texto: "Todos los reales" }], correcta: "A",
+        pasos: ["Restamos $x$ en ambos miembros: $3 = -2$, lo cual es un absurdo."], resultado: "Sin solución"
+      },
+      {
+        id: "P0-Ej3f", practica: "Práctica 0", enunciado: "Resolver $\\frac{3x-7}{x+6}=-2$.",
+        opciones: [{ key: "A", texto: "$x=-1$" }, { key: "B", texto: "$x=1$" }, { key: "C", texto: "$x=-\\frac{5}{5}$" }], correcta: "A",
+        pasos: ["Con $x \\ne -6$: $3x - 7 = -2(x + 6) = -2x - 12$.", "$5x = -5 \\Rightarrow x = -1$."], resultado: "x = -1"
+      },
+      {
+        id: "P0-Ej3g", practica: "Práctica 0", enunciado: "Resolver $\\frac{3x-2}{7x}=0$.",
+        opciones: [{ key: "A", texto: "$x=\\frac{2}{3}$" }, { key: "B", texto: "$x=0$" }, { key: "C", texto: "$x=-\\frac{2}{3}$" }], correcta: "A",
+        pasos: ["Con $x \\ne 0$, una fracción es cero cuando su numerador es cero: $3x - 2 = 0 \\Rightarrow x = \\frac{2}{3}$."], resultado: "x = 2/3"
+      },
+      {
+        id: "P0-Ej3h", practica: "Práctica 0", enunciado: "Resolver $5x+2=x+3-(1-4x)$.",
+        opciones: [{ key: "A", texto: "Infinitas soluciones ($\\mathbb{R}$)" }, { key: "B", texto: "Sin solución" }, { key: "C", texto: "$x=0$" }], correcta: "A",
+        pasos: ["Derecha: $x + 3 - 1 + 4x = 5x + 2$.", "Queda la identidad $5x + 2 = 5x + 2$."], resultado: "S = ℝ"
+      },
+      {
+        id: "P0-Ej4a", practica: "Práctica 0", enunciado: "La expresión $(2+x)^{2}$ es equivalente a:",
+        opciones: [{ key: "A", texto: "$4+4x+x^{2}$" }, { key: "B", texto: "$4+x^{2}$" }, { key: "C", texto: "$4x^{2}$" }], correcta: "A",
+        pasos: ["Cuadrado de un binomio: $2^2 + 2(2)(x) + x^2 = 4 + 4x + x^2$."], resultado: "4 + 4x + x²"
+      },
+      {
+        id: "P0-Ej4b", practica: "Práctica 0", enunciado: "La expresión $(x-3)^{2}$ es equivalente a:",
+        opciones: [{ key: "A", texto: "$x^{2}-6x+9$" }, { key: "B", texto: "$x^{2}-9$" }, { key: "C", texto: "$x^{2}-6x-9$" }], correcta: "A",
+        pasos: ["$x^2 - 2(3)x + 3^2 = x^2 - 6x + 9$."], resultado: "x² - 6x + 9"
+      },
+      {
+        id: "P0-Ej4c", practica: "Práctica 0", enunciado: "La fracción $\\frac{4}{2+2a}$ es equivalente a:",
+        opciones: [{ key: "A", texto: "$\\frac{2}{1+a}$" }, { key: "B", texto: "$\\frac{2}{1+2a}$" }, { key: "C", texto: "$\\frac{4}{2}+\\frac{4}{2a}$" }], correcta: "A",
+        pasos: ["Factor común $2$ en el denominador: $\\frac{4}{2(1+a)}$. Simplificamos el $2$: $\\frac{2}{1+a}$."], resultado: "2 / (1 + a)"
+      },
+      {
+        id: "P0-Ej4d", practica: "Práctica 0", enunciado: "La solución de la ecuación $\\frac{6}{x+2}=1$ es:",
+        opciones: [{ key: "A", texto: "$x=4$" }, { key: "B", texto: "$x=1$" }, { key: "C", texto: "$x=2$" }], correcta: "A",
+        pasos: ["$6 = x + 2 \\Rightarrow x = 4$."], resultado: "x = 4"
+      },
+      {
+        id: "P0-Ej4f", practica: "Práctica 0", enunciado: "La solución de $5x=0$ es:",
+        opciones: [{ key: "A", texto: "$x=0$" }, { key: "B", texto: "$x=-5$" }, { key: "C", texto: "$x=\\frac{1}{5}$" }], correcta: "A",
+        pasos: ["Dividimos ambos miembros por $5$: $x = 0$."], resultado: "x = 0"
+      },
+      {
+        id: "P0-Ej5", practica: "Práctica 0", enunciado: "Desarrollar $4(x-3)(x+1)$.",
+        opciones: [{ key: "A", texto: "$4x^{2}-8x-12$" }, { key: "B", texto: "$4x^{2}-12$" }, { key: "C", texto: "$4x^{2}+8x-12$" }], correcta: "A",
+        pasos: ["$(x-3)(x+1) = x^2 - 2x - 3$.", "Multiplicamos por $4$: $4x^2 - 8x - 12$."], resultado: "4x² - 8x - 12"
+      },
+      {
+        id: "P0-Ej6a", practica: "Práctica 0", enunciado: "Escribir $x^{2}-81$ como producto de dos factores.",
+        opciones: [{ key: "A", texto: "$(x-9)(x+9)$" }, { key: "B", texto: "$(x-9)^2$" }, { key: "C", texto: "$x(x-81)$" }], correcta: "A",
+        pasos: ["Diferencia de cuadrados: $x^2 - 9^2 = (x-9)(x+9)$."], resultado: "(x - 9)(x + 9)"
+      },
+      {
+        id: "P0-Ej6c", practica: "Práctica 0", enunciado: "Escribir $x^{2}-10x+25$ como producto de dos factores.",
+        opciones: [{ key: "A", texto: "$(x-5)^2$" }, { key: "B", texto: "$(x+5)^2$" }, { key: "C", texto: "$(x-5)(x+5)$" }], correcta: "A",
+        pasos: ["Trinomio cuadrado perfecto: $(x-5)^2 = (x-5)(x-5)$."], resultado: "(x - 5)²"
+      },
+      {
+        id: "P0-Ej6d", practica: "Práctica 0", enunciado: "Escribir $4x^{2}-9$ como producto de dos factores.",
+        opciones: [{ key: "A", texto: "$(2x-3)(2x+3)$" }, { key: "B", texto: "$(2x-3)^2$" }, { key: "C", texto: "$4(x-3)(x+3)$" }], correcta: "A",
+        pasos: ["Diferencia de cuadrados: $(2x)^2 - 3^2 = (2x-3)(2x+3)$."], resultado: "(2x - 3)(2x + 3)"
+      },
+      {
+        id: "P0-Ej7", practica: "Práctica 0", enunciado: "Si $b$ es la base y $h$ la altura de un rectángulo, ¿cómo se expresa que la diagonal mide $5\\text{ cm}$?",
+        opciones: [{ key: "A", texto: "$b^2 + h^2 = 25$" }, { key: "B", texto: "$b + h = 5$" }, { key: "C", texto: "$b \\cdot h = 25$" }], correcta: "A",
+        pasos: ["Por el teorema de Pitágoras: $b^2 + h^2 = 5^2 = 25$."], resultado: "b² + h² = 25"
       }
     ];
-
-    // Pequeña corrección de consistencia para el ejercicio m51-p1-1:
-    EJERCICIOS[1].correcta = "B";
-    EJERCICIOS[1].resultado = "(f ∘ g)(2) = 3";
 
     const state = (() => {
       try {
@@ -383,10 +429,7 @@
             <span class="badge">${p.practica}</span>
           </div>
           <h2 style="margin:0 0 0.35rem;font-size:1.12rem;">${p.titulo}</h2>
-          <p style="margin:0 0 0.6rem;color:var(--muted);">${p.resumen}</p>
-          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-            ${p.formulas.map(f => `<span class="badge">${f}</span>`).join("")}
-          </div>
+          <p style="margin:0;color:var(--muted);">${p.resumen}</p>
         </article>
       `).join("");
     }
@@ -398,7 +441,7 @@
 
       const panel = document.getElementById("panel-ejercicios");
       if (!items.length) {
-        panel.innerHTML = `<div class="card">No hay ejercicios cargados en ${state.practica} todavía.</div>`;
+        panel.innerHTML = `<div class="card">Todavía no cargamos los ejercicios de ${state.practica} en el arreglo <strong>EJERCICIOS</strong>. Pedime el bloque de ${state.practica} y los sumamos.</div>`;
         return;
       }
 
@@ -424,8 +467,8 @@
             <div class="feedback">
               ${elegida
                 ? `<span>${elegida === ej.correcta ? "Correcto" : "Incorrecto — correcta: " + ej.correcta}</span>`
-                : `<span>Seleccioná una de las 3 opciones.</span>`}
-              <button class="link-step" data-goto="${ej.id}">Ver paso a paso →</button>
+                : `<span>Seleccioná una opción.</span>`}
+              <button class="link-step" data-goto="${ej.id}">Ver resolución →</button>
             </div>
           </article>
         `;
@@ -441,7 +484,7 @@
 
       panel.querySelectorAll(".link-step").forEach(btn => {
         btn.addEventListener("click", () => {
-          state.tab = "pasoapaso";
+          state.tab = "resolucion";
           state.focusId = btn.dataset.goto;
           saveState();
           renderAll();
@@ -449,7 +492,7 @@
       });
     }
 
-    function renderPasoAPaso() {
+    function renderResolucion() {
       let items = state.practica === "Todas"
         ? EJERCICIOS
         : EJERCICIOS.filter(e => e.practica === state.practica);
@@ -459,8 +502,14 @@
         if (match) items = [match, ...items.filter(i => i.id !== match.id)];
       }
 
-      document.getElementById("panel-pasoapaso").innerHTML = items.map(ej => `
-        <article class="card" id="step-${ej.id}">
+      const panel = document.getElementById("panel-resolucion");
+      if (!items.length) {
+        panel.innerHTML = `<div class="card">No hay resoluciones cargadas para ${state.practica} todavía.</div>`;
+        return;
+      }
+
+      panel.innerHTML = items.map(ej => `
+        <article class="card" id="res-${ej.id}">
           <div class="card-head">
             <span class="badge">${ej.practica}</span>
             <span style="font-size:0.82rem;color:var(--muted);">${ej.id}</span>
@@ -496,7 +545,7 @@
       renderFilters();
       renderGuia();
       renderEjercicios();
-      renderPasoAPaso();
+      renderResolucion();
       renderScore();
       if (window.renderMathInElement) {
         renderMathInElement(document.body, {
@@ -522,7 +571,7 @@
       footerClicks++;
       if (footerClicks >= 3) {
         footerClicks = 0;
-        alert("Modo docente: podés sumar ejercicios en el arreglo EJERCICIOS dentro de matematica-51.html (con opciones A/B/C, correcta y pasos).");
+        alert("Modo docente: sumá los nuevos bloques de ejercicios dentro del arreglo EJERCICIOS en matematica-51.html.");
       }
     });
 
@@ -530,4 +579,3 @@
   </script>
 </body>
 </html>
-
