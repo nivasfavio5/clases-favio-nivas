@@ -249,31 +249,32 @@
           <span style="font-size:0.82rem;color:var(--muted);">Se guarda automáticamente en tu navegador</span>
         </div>
 
-        <div class="pad-toolbar" id="padToolbar">
-          <button class="sym-btn" data-ins="\\frac{}{}" title="Fracción">a/b</button>
-          <button class="sym-btn" data-ins="^{}" title="Potencia">xⁿ</button>
-          <button class="sym-btn" data-ins="\\sqrt{}" title="Raíz cuadrada">√x</button>
-          <button class="sym-btn" data-ins="\\sqrt[3]{}" title="Raíz cúbica">∛x</button>
-          <button class="sym-btn" data-ins="\\lim_{x \\to \\infty} " title="Límite">lim</button>
-          <button class="sym-btn" data-ins="\\int_{}^{} \\,dx" title="Integral definida">∫ᵃᵇ</button>
-          <button class="sym-btn" data-ins="\\int \\,dx" title="Integral indefinida">∫</button>
-          <button class="sym-btn" data-ins="f'(x) = " title="Derivada">f'(x)</button>
-          <button class="sym-btn" data-ins="\\ln()" title="Logaritmo natural">ln</button>
-          <button class="sym-btn" data-ins="e^{}" title="Exponencial">eˣ</button>
-          <button class="sym-btn" data-ins="\\sin()" title="Seno">sen</button>
-          <button class="sym-btn" data-ins="\\cos()" title="Coseno">cos</button>
-          <button class="sym-btn" data-ins="\\pi" title="Pi">π</button>
-          <button class="sym-btn" data-ins="\\infty" title="Infinito">∞</button>
-          <button class="sym-btn" data-ins="\\le " title="Menor o igual">≤</button>
-          <button class="sym-btn" data-ins="\\ge " title="Mayor o igual">≥</button>
-          <button class="sym-btn" data-ins="\\neq " title="Distinto">≠</button>
-          <button class="sym-btn" data-ins="\\in " title="Pertenece">∈</button>
-          <button class="sym-btn" data-ins="\\cup " title="Unión">∪</button>
-          <button class="sym-btn" data-ins="\\emptyset" title="Vacío">∅</button>
-          <button class="sym-btn" data-ins="\\mathbb{R}" title="Reales">ℝ</button>
-          <button class="sym-btn" data-ins="\\Rightarrow " title="Implica">⇒</button>
-          <button class="sym-btn" data-ins="\\pm " title="Más menos">±</button>
+                <div class="pad-toolbar" id="padToolbar">
+          <button class="sym-btn" data-ins="a/b">a/b</button>
+          <button class="sym-btn" data-ins="xⁿ">xⁿ</button>
+          <button class="sym-btn" data-ins="√x">√x</button>
+          <button class="sym-btn" data-ins="∛x">∛x</button>
+          <button class="sym-btn" data-ins="lim">lim</button>
+          <button class="sym-btn" data-ins="∫ᵃᵇ">∫ᵃᵇ</button>
+          <button class="sym-btn" data-ins="∫">∫</button>
+          <button class="sym-btn" data-ins="f'(x)">f'(x)</button>
+          <button class="sym-btn" data-ins="ln">ln</button>
+          <button class="sym-btn" data-ins="eˣ">eˣ</button>
+          <button class="sym-btn" data-ins="sen">sen</button>
+          <button class="sym-btn" data-ins="cos">cos</button>
+          <button class="sym-btn" data-ins="π">π</button>
+          <button class="sym-btn" data-ins="∞">∞</button>
+          <button class="sym-btn" data-ins="≤">≤</button>
+          <button class="sym-btn" data-ins="≥">≥</button>
+          <button class="sym-btn" data-ins="≠">≠</button>
+          <button class="sym-btn" data-ins="∈">∈</button>
+          <button class="sym-btn" data-ins="∪">∪</button>
+          <button class="sym-btn" data-ins="∅">∅</button>
+          <button class="sym-btn" data-ins="ℝ">ℝ</button>
+          <button class="sym-btn" data-ins="⇒">⇒</button>
+          <button class="sym-btn" data-ins="±">±</button>
         </div>
+
 
         <textarea id="mathPad" class="notebook" placeholder="Escribí acá tu desarrollo paso a paso. Podés usar los botones de arriba o escribir directo en $...$"></textarea>
 
@@ -1620,7 +1621,7 @@
         alert("Modo docente: sumá los bloques de ejercicios debajo de // PEGAR PRÁCTICAS 1 A 6 ACÁ.");
       }
     });
-    // --- LÓGICA DEL PIZARRÓN ---
+        // --- LÓGICA DEL PIZARRÓN ---
     const PAD_KEY = "cfn_m51_pad_v1";
     const mathPad = document.getElementById("mathPad");
     const padPreview = document.getElementById("padPreview");
@@ -1631,7 +1632,7 @@
       renderMathSafe();
     }
 
-    mathPad.value = localStorage.getItem(PAD_KEY) || "Ejemplo:\n$f(x) = \\frac{x^{2}-4}{x-2}$\n$x \\neq 2$";
+    mathPad.value = localStorage.getItem(PAD_KEY) || "";
     mathPad.addEventListener("input", () => {
       localStorage.setItem(PAD_KEY, mathPad.value);
       updatePadPreview();
@@ -1639,24 +1640,15 @@
 
     document.getElementById("padToolbar").querySelectorAll(".sym-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        const snippet = btn.dataset.ins;
+        const toInsert = btn.dataset.ins;
         const start = mathPad.selectionStart;
         const end = mathPad.selectionEnd;
         const val = mathPad.value;
 
-        // Si el cursor no está dentro de $...$, lo envuelve solo para que se renderice
-        const before = val.slice(0, start);
-        const insideMath = (before.match(/\$/g) || []).length % 2 === 1;
-        const toInsert = insideMath ? snippet : `$${snippet}$`;
-
         mathPad.value = val.slice(0, start) + toInsert + val.slice(end);
-        const cursorPos = start + toInsert.indexOf("{}") + 1;
+        const newPos = start + toInsert.length;
         mathPad.focus();
-        if (toInsert.includes("{}")) {
-          mathPad.setSelectionRange(cursorPos, cursorPos);
-        } else {
-          mathPad.setSelectionRange(start + toInsert.length, start + toInsert.length);
-        }
+        mathPad.setSelectionRange(newPos, newPos);
         localStorage.setItem(PAD_KEY, mathPad.value);
         updatePadPreview();
       });
@@ -1665,10 +1657,9 @@
     document.getElementById("btnNewLine").addEventListener("click", () => {
       const pos = mathPad.selectionStart;
       const val = mathPad.value;
-      const ins = "\n$$";
-      mathPad.value = val.slice(0, pos) + ins + val.slice(pos);
+      mathPad.value = val.slice(0, pos) + "\n" + val.slice(pos);
       mathPad.focus();
-      mathPad.setSelectionRange(pos + 2, pos + 2);
+      mathPad.setSelectionRange(pos + 1, pos + 1);
       localStorage.setItem(PAD_KEY, mathPad.value);
       updatePadPreview();
     });
