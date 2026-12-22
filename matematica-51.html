@@ -1783,10 +1783,9 @@
       return div;
     }
 
-      function calcularRenglon() {
+          function calcularRenglon() {
       const line = getCurrentLineEl();
       if (!line) return;
-
       const prevRes = line.querySelector(".m-res");
       if (prevRes) prevRes.remove();
 
@@ -1822,48 +1821,13 @@
           line.appendChild(span);
           savePad();
         } else {
-          alert("No se pudo calcular ese renglón.");
-        }
-      } catch {
-        alert("Revisá la expresión del renglón antes de apretar =.");
-      }
-    }
-
- {
-      const line = getCurrentLineEl();
-      if (!line) return;
-      let expr = nodeToExpr(line)
-        .replace(/,/g, ".")
-        .replace(/π/g, "Math.PI")
-        .replace(/ln\s*\(/gi, "Math.log(")
-        .replace(/sen\s*\(/gi, "Math.sin(")
-        .replace(/cos\s*\(/gi, "Math.cos(")
-        .replace(/tan\s*\(/gi, "Math.tan(")
-        .replace(/×|·/g, "*")
-        .replace(/÷/g, ":")
-        .replace(/\^/g, "**")
-        .replace(/=/g, "");
-
-      expr = expr.replace(/:/g, "/").trim();
-      if (!expr) return;
-
-      try {
-        // Solo permite caracteres matemáticos seguros
-        const res = Function(`"use strict"; return (${expr});`)();
-        if (typeof res === "number" && Number.isFinite(res)) {
-          const rounded = Number.isInteger(res) ? res : Number(res.toFixed(6));
-          const span = document.createElement("span");
-          span.className = "m-res";
-          span.textContent = ` = ${rounded}`;
-          line.appendChild(span);
-          savePad();
-        } else {
           alert("No se pudo calcular ese renglón (revisá que tenga solo números y operaciones).");
         }
       } catch {
         alert("Revisá la expresión del renglón antes de apretar =.");
       }
     }
+
 
     document.getElementById("btnCalcLine").addEventListener("mousedown", e => {
       e.preventDefault();
