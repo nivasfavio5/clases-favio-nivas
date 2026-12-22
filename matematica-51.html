@@ -1783,11 +1783,10 @@
       return div;
     }
 
-    function calcularRenglon() {
+      function calcularRenglon() {
       const line = getCurrentLineEl();
       if (!line) return;
 
-      // Evita duplicar resultados si ya se calculó este renglón
       const prevRes = line.querySelector(".m-res");
       if (prevRes) prevRes.remove();
 
@@ -1807,7 +1806,6 @@
 
       if (!expr) return;
 
-      // Bloquea cualquier identificador que no sea una función Math.* permitida
       const cleaned = expr.replace(/Math\.(PI|E|log|sin|cos|tan|pow|sqrt|abs)\b/g, "");
       if (/[a-zA-Z_$]/.test(cleaned)) {
         alert("El renglón tiene letras o variables (como x). Dejá solo números y operaciones para calcular.");
@@ -1830,6 +1828,7 @@
         alert("Revisá la expresión del renglón antes de apretar =.");
       }
     }
+
  {
       const line = getCurrentLineEl();
       if (!line) return;
